@@ -1,0 +1,62 @@
+<!-- WatchVerse AI Assistant (canonical) -->
+<!-- Floating WatchVerse AI Concierge Button (when drawer is minimized/closed) -->
+    <button type="button" id="ai-fab" class="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2.5 px-5 py-3 rounded-full bg-dark-banner text-on-dark-banner border border-accent-gold shadow-xl hover:bg-primary transition-colors duration-state-change" hidden>
+      <span class="w-2.5 h-2.5 rounded-full bg-success" aria-hidden="true"></span>
+      <span class="material-symbols-outlined text-title-md text-accent-gold" aria-hidden="true">auto_awesome</span>
+      <span class="font-label text-label-lg">WatchVerse AI</span>
+    </button>
+
+    <!-- Bottom-Right WatchVerse AI Assistant Drawer (matching 1st Image!) -->
+    <aside id="ai-drawer" aria-label="WatchVerse AI Assistant" class="fixed bottom-4 right-4 z-40 w-[380px] sm:w-[420px] max-w-[calc(100vw-2rem)] bg-surface border border-accent-gold rounded-lg shadow-2xl flex flex-col overflow-hidden" hidden>
+      <!-- AI Header -->
+      <div class="bg-dark-banner text-on-dark-banner px-gutter-md py-3 flex items-center justify-between gap-2 border-b border-accent-gold">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">auto_awesome</span>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-title text-title-md text-on-dark-banner">WatchVerse AI</span>
+              <span class="px-2 py-0.5 rounded-full bg-accent-gold text-primary font-label text-label-sm">Smarter</span>
+            </div>
+            <div class="flex items-center gap-1.5 font-body text-body-md text-outline">
+              <span class="w-2 h-2 rounded-full bg-success inline-block" aria-hidden="true"></span>
+              <span>Your personal watch assistant • Online</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1">
+          <button type="button" id="ai-reset-btn" title="Reset conversation" aria-label="Reset conversation" class="w-8 h-8 rounded-full hover:bg-primary flex items-center justify-center text-on-dark-banner">
+            <span class="material-symbols-outlined text-title-md">history</span>
+          </button>
+          <button type="button" id="ai-minimize-btn" title="Minimize assistant" aria-label="Minimize assistant" class="w-8 h-8 rounded-full hover:bg-primary flex items-center justify-center text-on-dark-banner">
+            <span class="material-symbols-outlined text-title-md">remove</span>
+          </button>
+          <button type="button" id="ai-close-btn" title="Close assistant" aria-label="Close assistant" class="w-8 h-8 rounded-full hover:bg-primary flex items-center justify-center text-on-dark-banner">
+            <span class="material-symbols-outlined text-title-md">close</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- AI Messages Feed -->
+      <div id="ai-messages" class="p-gutter-md flex flex-col gap-3 max-h-80 overflow-y-auto bg-surface-container-low">
+      </div>
+
+      <!-- AI Quick Action Chips -->
+      <div id="ai-chips" class="px-gutter-md py-2 bg-surface border-t border-outline-variant flex flex-wrap gap-1.5">
+        <button type="button" data-ai-chip="Show watches under ₹5,000" class="px-2.5 py-1 rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface hover:border-primary transition-colors duration-state-change">Under ₹5,000</button>
+        <button type="button" data-ai-chip="Best gold watches" class="px-2.5 py-1 rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface hover:border-primary transition-colors duration-state-change">Gold watches</button>
+        <button type="button" data-ai-chip="Show watches for women" class="px-2.5 py-1 rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface hover:border-primary transition-colors duration-state-change">For women</button>
+        <button type="button" data-ai-chip="Track my order" class="px-2.5 py-1 rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface hover:border-primary transition-colors duration-state-change">Track order</button>
+      </div>
+
+      <!-- AI Chat Input -->
+      <form id="ai-chat-form" class="p-gutter-md pt-2 bg-surface flex items-center gap-2">
+        <input id="ai-chat-input" type="text" placeholder="Ask anything about watches..." class="flex-1 min-w-0 rounded-full border border-outline bg-surface-card px-4 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+        <button type="submit" aria-label="Send message to WatchVerse AI" class="w-9 h-9 rounded-full bg-accent-gold text-primary flex items-center justify-center hover:bg-accent-gold-light transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-md">arrow_upward</span>
+        </button>
+      </form>
+    </aside>
+
+    

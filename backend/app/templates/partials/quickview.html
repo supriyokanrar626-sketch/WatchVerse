@@ -1,0 +1,41 @@
+<!-- Quick View / Product Detail Modal -->
+    <div id="quickview-backdrop" class="fixed inset-0 z-50 bg-primary/50 flex items-center justify-center p-gutter-md" hidden>
+      <div class="bg-surface border border-outline-variant rounded-lg max-w-2xl w-full overflow-hidden shadow-2xl grid grid-cols-1 sm:grid-cols-2">
+        <div class="bg-surface-card p-gutter-lg flex items-center justify-center">
+          <img id="qv-img" src="/static/images/watches/sovereign-gold.jpg" alt class="w-full max-h-72 object-contain rounded-sm">
+        </div>
+        <div class="p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span id="qv-brand" class="font-label text-label-sm text-secondary uppercase tracking-wider"></span>
+                <span id="qv-badge" class="px-2.5 py-0.5 rounded-sm bg-primary text-on-primary font-label text-label-sm uppercase">BESTSELLER</span>
+              </div>
+              <button type="button" id="close-qv-btn" aria-label="Close quick view" class="w-8 h-8 rounded-full hover:bg-surface-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md">close</span>
+              </button>
+            </div>
+            <h3 id="qv-title" class="font-headline text-headline-md text-primary mt-3"></h3>
+            <p id="qv-specs" class="font-body text-body-md text-on-surface-variant mt-1"></p>
+            <div class="flex items-baseline gap-2 mt-3">
+              <span id="qv-price" class="font-title text-headline-md text-primary tabular-nums"></span>
+              <span id="qv-mrp" class="font-body text-body-md text-on-surface-variant line-through tabular-nums"></span>
+              <span id="qv-discount" class="px-2 py-0.5 rounded-sm bg-success-container text-on-success-container font-label text-label-sm"></span>
+            </div>
+            <p id="qv-desc" class="font-body text-body-md text-on-surface mt-3"></p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="qv-add-cart-btn" class="flex-1 py-2.5 px-4 rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-on-surface-variant transition-colors duration-state-change">Add to Cart</button>
+            <a id="qv-pdp-link" href="/watches" class="inline-flex items-center justify-center gap-1 py-2.5 px-4 rounded-sm border border-secondary text-secondary font-label text-label-lg hover:bg-secondary-container transition-colors duration-state-change">
+              <span>Full Details</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+            <button type="button" id="qv-wishlist-btn" aria-label="Add to wishlist" class="w-11 h-11 rounded-sm border border-outline flex items-center justify-center hover:bg-surface-container">
+              <span id="qv-wishlist-icon" class="material-symbols-outlined">favorite_border</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    

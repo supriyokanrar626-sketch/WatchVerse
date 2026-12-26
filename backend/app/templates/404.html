@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Page Not Found — WatchVerse{% endblock %}
+{% block content %}
+  <div class="min-h-screen flex flex-col">
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-3.5 flex items-center justify-between gap-gutter-md">
+        <a href="/" class="flex items-center gap-2.5 group rounded-sm">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="shrink-0">
+            <rect width="36" height="36" rx="8" fill="#181614"></rect>
+            <path d="M9 11L13.5 24L18 14L22.5 24L27 11" stroke="#C59B4A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="18" cy="8.5" r="1.5" fill="#EDC06B"></circle>
+          </svg>
+          <span class="font-headline text-headline-md tracking-wide text-primary leading-none">WATCHVERSE</span>
+        </a>
+        <nav class="flex items-center gap-4 font-label text-label-lg">
+          <a href="/" class="hover:text-secondary transition-colors">Home</a>
+          <a href="/watches" class="hover:text-secondary transition-colors">Watches</a>
+          <a href="/wishlist" class="hover:text-secondary transition-colors">Wishlist</a>
+          <a href="/checkout" class="hover:text-secondary transition-colors">Cart</a>
+        </nav>
+      </div>
+    </header>
+    <main class="flex-1 flex items-center justify-center px-gutter-md py-section bg-surface-container-low">
+      <div class="max-w-xl w-full text-center bg-surface-card border border-outline-variant rounded-lg p-gutter-xl shadow-sm">
+        <span class="material-symbols-outlined text-display-xl text-secondary" aria-hidden="true">watch_off</span>
+        <p class="font-label text-label-sm text-secondary uppercase tracking-widest mt-3">Error 404</p>
+        <h1 class="font-display text-display-lg text-primary mt-1">This timepiece slipped out of time</h1>
+        <p class="font-body text-body-lg text-on-surface-variant mt-3">
+          The page you are looking for doesn’t exist or may have been moved. Explore our curated collection or ask WatchVerse AI for help finding the right watch.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-gutter-md mt-6">
+          <a href="/" class="inline-flex items-center gap-2 px-gutter-lg py-3 rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-on-surface-variant transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+            <span>Back to Home</span>
+          </a>
+          <a href="/watches" class="inline-flex items-center gap-2 px-gutter-lg py-3 rounded-sm border border-primary text-primary font-label text-label-lg hover:bg-surface-container-high transition-colors">
+            <span>Browse Watches</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+          <button type="button" data-open-ai class="inline-flex items-center gap-2 px-gutter-lg py-3 rounded-sm bg-secondary-container text-on-secondary-container border border-accent-gold font-label text-label-lg hover:bg-surface-container-high transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+            <span>Ask WatchVerse AI</span>
+          </button>
+        </div>
+      </div>
+    </main>
+    {% include "partials/ai_widget.html" %}
+    {% include "partials/cart_drawer.html" %}
+    {% include "partials/account_modal.html" %}
+    {% include "partials/toast.html" %}
+  </div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/home.js"></script>
+{% endblock %}

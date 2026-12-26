@@ -1,0 +1,32 @@
+<!-- Slide-over Cart Drawer -->
+    <div id="cart-drawer-backdrop" class="fixed inset-0 z-50 bg-primary/50 flex justify-end" hidden>
+      <div class="w-full max-w-md bg-surface h-full flex flex-col justify-between shadow-2xl border-l border-outline-variant">
+        <div class="p-gutter-lg border-b border-outline-variant flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-primary">Your Shopping Bag</h2>
+          <button type="button" id="close-cart-btn" aria-label="Close bag" class="w-9 h-9 rounded-full hover:bg-surface-container flex items-center justify-center">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+
+        <div id="cart-items-list" class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md"></div>
+
+        <div class="p-gutter-lg border-t border-outline-variant bg-surface-container-low flex flex-col gap-gutter-md">
+          <div class="flex gap-2">
+            <input id="cart-coupon-input" type="text" placeholder="Promo code (try VERSE10)" class="flex-1 rounded-sm border border-outline bg-surface-card px-3 py-2 font-mono text-mono-sm text-on-surface">
+            <button type="button" id="apply-coupon-btn" class="px-4 py-2 rounded-sm border border-primary text-primary font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors duration-state-change">Apply</button>
+          </div>
+          <p id="cart-coupon-msg" class="font-body text-label-sm text-on-surface-variant" hidden></p>
+          <div id="cart-drawer-discount-row" class="flex items-center justify-between font-body text-body-md text-success" hidden>
+            <span>Coupon Discount</span>
+            <span id="cart-drawer-discount" class="tabular-nums">-₹0</span>
+          </div>
+          <div class="flex items-center justify-between font-title text-title-md text-primary">
+            <span id="cart-drawer-total-label">Subtotal</span>
+            <span id="cart-subtotal" class="tabular-nums">₹0</span>
+          </div>
+          <a href="/checkout" id="checkout-btn" class="w-full py-3 rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-on-surface-variant transition-colors duration-state-change text-center block">Proceed to Insured Checkout</a>
+        </div>
+      </div>
+    </div>
+
+    

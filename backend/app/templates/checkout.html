@@ -1,0 +1,359 @@
+{% extends "base.html" %}
+{% block title %}Shopping Bag &amp; Checkout — WatchVerse{% endblock %}
+{% block content %}
+  <div class="min-h-[1024px] flex flex-col pb-24">
+
+    <!-- Clean Top Header (matching Reference Screenshots + WatchVerse Brand) -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-3.5 flex flex-wrap items-center justify-between gap-gutter-md">
+        <!-- Brand Mark -->
+        <a href="/" class="flex items-center gap-2.5 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="shrink-0">
+            <rect width="36" height="36" rx="8" fill="#181614"></rect>
+            <path d="M9 11L13.5 24L18 14L22.5 24L27 11" stroke="#C59B4A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="18" cy="8.5" r="1.5" fill="#EDC06B"></circle>
+          </svg>
+          <span class="font-headline text-headline-md tracking-wide text-primary leading-none" data-design-text-token="headline-md">WatchVerse</span>
+        </a>
+
+        <!-- Center Pill Nav (Home | Watches | Wishlist | Cart) -->
+        <nav aria-label="Primary navigation" class="flex items-center gap-1 p-1 rounded-full bg-surface-card border border-outline-variant">
+          <a href="/" class="px-4 py-1.5 rounded-full font-label text-label-lg text-on-surface hover:text-primary transition-colors">Home</a>
+          <a href="/watches" class="px-4 py-1.5 rounded-full font-label text-label-lg text-on-surface hover:text-primary transition-colors">Watches</a>
+          <a href="/wishlist" class="px-4 py-1.5 rounded-full font-label text-label-lg text-on-surface hover:text-primary transition-colors">Wishlist</a>
+          <button type="button" id="nav-cart-pill" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-lg">
+            <span>Cart</span>
+            <span id="nav-cart-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">1</span>
+          </button>
+        </nav>
+
+        <!-- Right User Pill & Bag Icon -->
+        <div class="flex items-center gap-gutter-sm">
+          <div class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-card border border-outline-variant">
+            <span id="profile-avatar" class="w-6 h-6 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm flex items-center justify-center">A</span>
+            <span id="profile-name" class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Account</span>
+          </div>
+          <button type="button" id="header-cart-toggle" class="relative w-10 h-10 rounded-full bg-surface-card border border-outline-variant flex items-center justify-center hover:border-primary transition-colors" aria-label="View cart">
+            <span class="material-symbols-outlined text-title-md text-primary">shopping_cart</span>
+            <span id="header-cart-badge" class="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-primary text-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">1</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-xl">
+
+      <!-- ========================================================= -->
+      <!-- VIEW 1: MY SHOPPING CART (matching Screenshot 290)        -->
+      <!-- ========================================================= -->
+      <section id="cart-view" aria-label="My Shopping Cart" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left Profile & Luxury Promo Sidebar (3 cols) -->
+        <aside class="lg:col-span-3 flex flex-col gap-gutter-md">
+          <div class="bg-surface-card border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col items-center text-center gap-2 pb-gutter-md border-b border-outline-variant">
+              <div class="relative">
+                <div id="profile-avatar-lg" class="w-16 h-16 rounded-full bg-dark-banner text-accent-gold-light font-headline text-headline-lg flex items-center justify-center border-2 border-accent-gold">WV</div>
+                <span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-success border-2 border-surface-card"></span>
+              </div>
+              <div>
+                <p id="profile-fullname" class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Guest Collector</p>
+                <p id="profile-email" class="font-body text-body-md text-on-surface-variant">Sign in to sync your profile</p>
+              </div>
+            </div>
+
+            <nav aria-label="Account menu" class="flex flex-col gap-1">
+              <button type="button" id="menu-orders-btn" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-sm text-on-surface-variant hover:bg-surface-container font-label text-label-lg text-left transition-colors">
+                <span class="material-symbols-outlined text-title-md">shopping_bag</span>
+                <span>My Orders</span>
+              </button>
+              <button type="button" id="menu-cart-btn" class="w-full flex items-center justify-between px-3 py-2.5 rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-lg text-left">
+                <span class="inline-flex items-center gap-2.5">
+                  <span class="material-symbols-outlined text-title-md">shopping_cart</span>
+                  <span>My Cart</span>
+                </span>
+                <span id="sidebar-cart-badge" class="min-w-5 h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">1</span>
+              </button>
+              <button type="button" id="menu-settings-btn" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-sm text-on-surface-variant hover:bg-surface-container font-label text-label-lg text-left transition-colors">
+                <span class="material-symbols-outlined text-title-md">settings</span>
+                <span>Settings</span>
+              </button>
+              <a href="/" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-sm text-on-surface-variant hover:bg-surface-container font-label text-label-lg transition-colors">
+                <span class="material-symbols-outlined text-title-md">logout</span>
+                <span>Logout</span>
+              </a>
+            </nav>
+          </div>
+
+          <!-- Dark Luxury Collection Card -->
+          <div class="bg-dark-banner text-on-dark-banner rounded-lg p-gutter-lg border border-accent-gold/30 flex flex-col gap-3">
+            <span class="font-label text-label-sm tracking-widest uppercase text-accent-gold-light">LUXURY COLLECTION</span>
+            <h2 class="font-headline text-headline-md text-on-dark-banner" data-design-text-token="headline-md">Luxury on Your Wrist</h2>
+            <p class="font-body text-body-md text-on-dark-banner/75">Discover handpicked premium timepieces.</p>
+            <a href="/watches" class="self-start inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-accent-gold text-primary font-label text-label-sm hover:bg-accent-gold-light transition-colors">
+              <span>Shop Now</span>
+              <span class="material-symbols-outlined text-title-md">arrow_forward</span>
+            </a>
+          </div>
+        </aside>
+
+        <!-- Center Cart Items List (5 cols) -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <div>
+            <h1 class="font-display text-display-lg text-primary" data-design-text-token="display-lg">My Shopping Cart</h1>
+            <p class="font-body text-body-md text-on-surface-variant mt-0.5">Review your items before proceeding to checkout.</p>
+          </div>
+
+          <div id="cart-page-items" class="flex flex-col gap-gutter-md"></div>
+
+          <a href="/watches" class="self-start inline-flex items-center gap-1.5 font-label text-label-lg text-secondary hover:text-primary transition-colors pt-1">
+            <span class="material-symbols-outlined text-title-md">arrow_back</span>
+            <span>Continue Shopping</span>
+          </a>
+        </div>
+
+        <!-- Right Order Summary Card (4 cols) -->
+        <aside aria-label="Cart Order Summary" class="lg:col-span-4 bg-surface-card border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md sticky top-24">
+          <div class="flex items-center gap-2 pb-3 border-b border-outline-variant">
+            <span class="material-symbols-outlined text-title-md text-secondary">receipt_long</span>
+            <h2 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Order Summary</h2>
+          </div>
+
+          <dl class="flex flex-col gap-2.5 font-body text-body-md">
+            <div class="flex items-center justify-between">
+              <dt class="text-on-surface-variant">Subtotal</dt>
+              <dd id="cart-sum-subtotal" class="font-label text-label-lg text-primary tabular-nums">₹42,999</dd>
+            </div>
+            <div class="flex items-center justify-between">
+              <dt class="text-on-surface-variant">Delivery Fee</dt>
+              <dd class="font-label text-label-lg text-success">₹0 (Free)</dd>
+            </div>
+            <div class="flex items-center justify-between">
+              <dt class="text-on-surface-variant">Estimated Tax</dt>
+              <dd class="font-label text-label-lg text-primary tabular-nums">₹0</dd>
+            </div>
+            <div id="cart-sum-discount-row" class="flex items-center justify-between text-success" hidden>
+              <dt class="text-success">Coupon Discount <span id="cart-sum-coupon" class="font-mono text-mono-sm"></span></dt>
+              <dd id="cart-sum-discount" class="font-label text-label-lg tabular-nums">-₹0</dd>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-outline-variant">
+              <div>
+                <dt class="font-headline text-headline-md text-primary">Total Price</dt>
+                <span class="font-label text-label-sm text-on-surface-variant">Inclusive of all taxes</span>
+              </div>
+              <dd id="cart-sum-total" class="font-headline text-display-lg text-secondary tabular-nums">₹42,999</dd>
+            </div>
+          </dl>
+
+          <div class="flex flex-col gap-1.5">
+            <div class="flex gap-2">
+              <input id="cart-page-coupon-input" type="text" placeholder="Promo code (try VERSE10)" aria-label="Promo code" class="flex-1 min-w-0 rounded-sm border border-outline bg-surface-container-low px-3 py-2 font-mono text-mono-sm text-on-surface">
+              <button type="button" id="cart-page-apply-coupon-btn" class="px-4 py-2 rounded-sm border border-primary text-primary font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors duration-state-change">Apply</button>
+            </div>
+            <p id="cart-page-coupon-msg" class="font-body text-label-sm text-on-surface-variant" hidden></p>
+          </div>
+
+          <button type="button" id="proceed-checkout-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">lock</span>
+            <span>Proceed to Checkout</span>
+            <span class="material-symbols-outlined text-title-md">arrow_forward</span>
+          </button>
+
+          <div class="flex items-center justify-center gap-3 font-label text-label-sm text-on-surface-variant pt-1">
+            <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-title-md text-secondary">verified_user</span>SSL 256-bit Encrypted</span>
+            <span aria-hidden="true">•</span>
+            <span>Money-Back Guarantee</span>
+          </div>
+        </aside>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 2: SECURE CHECKOUT (matching Screenshot 291)         -->
+      <!-- ========================================================= -->
+      <section id="checkout-view" hidden aria-label="Secure Checkout" class="max-w-5xl mx-auto flex flex-col gap-gutter-lg">
+
+        <!-- Checkout Header Row -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h1 class="font-display text-display-lg text-primary" data-design-text-token="display-lg">Secure Checkout</h1>
+            <p class="font-body text-body-md text-on-surface-variant mt-0.5">Please confirm your delivery address and payment choice.</p>
+          </div>
+          <button type="button" id="return-to-cart-btn" class="inline-flex items-center gap-1.5 font-label text-label-lg text-secondary hover:text-primary transition-colors">
+            <span class="material-symbols-outlined text-title-md">arrow_back</span>
+            <span>Return to Cart</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left Column: 1. Delivery Address + 2. Payment Method (7 cols) -->
+          <form id="checkout-form" class="lg:col-span-7 flex flex-col gap-gutter-lg">
+
+            <!-- Card 1: Delivery Address -->
+            <div class="bg-surface-card border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-full bg-primary text-on-primary font-label text-label-sm flex items-center justify-center">1</span>
+                <h2 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Delivery Address</h2>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-on-surface-variant">Full Name</span>
+                  <input id="cust-name" type="text" required value="" autocomplete="name" placeholder="Your full name" class="w-full min-w-0 rounded-sm border border-outline-variant bg-surface-container-low px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-on-surface-variant">Contact Phone</span>
+                  <input id="cust-phone" type="tel" required value="" autocomplete="tel" placeholder="10-digit mobile number" class="w-full min-w-0 rounded-sm border border-outline-variant bg-surface-container-low px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-on-surface-variant">Delivery Address</span>
+                <input id="cust-address" type="text" required value="" autocomplete="street-address" placeholder="House / flat, street, area" class="w-full min-w-0 rounded-sm border border-outline-variant bg-surface-container-low px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+              </label>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-on-surface-variant">City</span>
+                  <input id="cust-city" type="text" required value="" autocomplete="address-level2" placeholder="City" class="w-full min-w-0 rounded-sm border border-outline-variant bg-surface-container-low px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-0">
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="font-label text-label-sm text-on-surface-variant">Postal Code</span>
+                  <input id="cust-pincode" type="text" maxlength="6" required value="" inputmode="numeric" placeholder="6-digit pincode" class="w-full min-w-0 rounded-sm border border-outline-variant bg-surface-container-low px-3.5 py-2.5 font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-0">
+                </label>
+              </div>
+            </div>
+
+            <!-- Card 2: Payment Method -->
+            <div class="bg-surface-card border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-full bg-primary text-on-primary font-label text-label-sm flex items-center justify-center">2</span>
+                <h2 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Payment Method</h2>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <label class="pay-option flex items-center justify-between gap-3 p-3.5 rounded-md border-2 border-primary bg-surface-container-low cursor-pointer">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <input type="radio" name="pay-method" value="Cash on Delivery" checked class="text-primary focus:ring-primary">
+                    <div class="min-w-0">
+                      <p class="font-label text-label-lg text-primary">Cash on Delivery (COD)</p>
+                      <p class="font-body text-body-md text-on-surface-variant">Pay cash upon inspecting your timepiece</p>
+                    </div>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-sm shrink-0">RECOMMENDED</span>
+                </label>
+
+                <label class="pay-option flex items-center justify-between gap-3 p-3.5 rounded-md border border-outline-variant bg-surface-card hover:border-primary cursor-pointer">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <input type="radio" name="pay-method" value="Credit / Debit Card" class="text-primary focus:ring-primary">
+                    <div class="min-w-0">
+                      <p class="font-label text-label-lg text-primary">Credit / Debit Card</p>
+                      <p class="font-body text-body-md text-on-surface-variant">Visa, Mastercard, American Express</p>
+                    </div>
+                  </div>
+                  <span class="font-label text-label-sm text-on-surface-variant shrink-0">Instant</span>
+                </label>
+
+                <label class="pay-option flex items-center justify-between gap-3 p-3.5 rounded-md border border-outline-variant bg-surface-card hover:border-primary cursor-pointer">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <input type="radio" name="pay-method" value="UPI / Mobile Wallet" class="text-primary focus:ring-primary">
+                    <div class="min-w-0">
+                      <p class="font-label text-label-lg text-primary">UPI / Mobile Wallet</p>
+                      <p class="font-body text-body-md text-on-surface-variant">Fast mobile contactless checkout</p>
+                    </div>
+                  </div>
+                  <span class="font-label text-label-sm text-success shrink-0">1.5% Cashback</span>
+                </label>
+              </div>
+            </div>
+          </form>
+
+          <!-- Right Column: Order Items Summary (5 cols) -->
+          <aside aria-label="Checkout Order Items" class="lg:col-span-5 bg-surface-card border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md sticky top-24">
+            <h2 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Order Items</h2>
+
+            <div id="checkout-order-items" class="flex flex-col gap-3 max-h-64 overflow-y-auto pr-1"></div>
+
+            <dl class="flex flex-col gap-2 pt-3 border-t border-outline-variant font-body text-body-md">
+              <div class="flex items-center justify-between">
+                <dt class="text-on-surface-variant">Subtotal</dt>
+                <dd id="chk-subtotal" class="font-label text-label-lg text-primary tabular-nums">₹42,999</dd>
+              </div>
+              <div class="flex items-center justify-between">
+                <dt class="text-on-surface-variant">Delivery</dt>
+                <dd class="font-label text-label-lg text-success">FREE</dd>
+              </div>
+              <div id="chk-discount-row" class="flex items-center justify-between text-success" hidden>
+                <dt class="text-success">Coupon Discount <span id="chk-coupon" class="font-mono text-mono-sm"></span></dt>
+                <dd id="chk-discount" class="font-label text-label-lg tabular-nums">-₹0</dd>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+                <dt class="font-headline text-headline-md text-primary">Total Amount</dt>
+                <dd id="chk-total" class="font-headline text-display-lg text-secondary tabular-nums">₹42,999</dd>
+              </div>
+            </dl>
+
+            <button type="submit" form="checkout-form" id="confirm-place-order-btn" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-sm bg-success text-on-success font-label text-label-lg hover:opacity-90 transition-opacity">
+              <span class="material-symbols-outlined text-title-md">check</span>
+              <span>Confirm &amp; Place Order</span>
+            </button>
+
+            <p class="font-body text-label-sm text-on-surface-variant text-center">
+              By placing this order you agree to WatchVerse Terms of Service &amp; 14-Day Return Guarantee.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark-banner text-on-dark-banner mt-section py-gutter-lg px-gutter-md lg:px-page-margin border-t border-outline-variant">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-2.5">
+          <span class="font-headline text-headline-md text-accent-gold-light">WATCHVERSE</span>
+          <span class="font-body text-body-md text-on-dark-banner/70">© 2026 WatchVerse Horology.</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-lg font-label text-label-sm">
+          <a href="/" class="hover:text-accent-gold-light transition-colors">Home</a>
+          <a href="/watches" class="hover:text-accent-gold-light transition-colors">All Watches</a>
+          <a href="/watches" class="hover:text-accent-gold-light transition-colors">Featured Watch</a>
+        </div>
+      </div>
+    </footer>
+
+    {% include "partials/account_modal.html" %}
+    {% include "partials/ai_widget.html" %}
+    {% include "partials/toast.html" %}
+  </div>
+
+  <!-- Order Success Modal -->
+  <div id="order-success-modal" hidden role="dialog" aria-modal="true" aria-labelledby="success-modal-title" class="fixed inset-0 z-50 bg-dark-banner/60 backdrop-blur-xs flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-md bg-surface-card border border-outline-variant rounded-xl p-gutter-xl shadow-2xl text-center flex flex-col items-center gap-gutter-md">
+      <div class="w-14 h-14 rounded-full bg-success-container text-on-success-container flex items-center justify-center">
+        <span class="material-symbols-outlined text-headline-lg">check</span>
+      </div>
+
+      <div>
+        <h2 id="success-modal-title" class="font-headline text-headline-lg text-primary" data-design-text-token="headline-lg">Order Placed Successfully!</h2>
+        <p class="font-body text-body-md text-on-surface-variant mt-1">
+          Thank you! Your luxury timepiece package is being prepared with insured express dispatch.
+        </p>
+      </div>
+
+      <div class="w-full bg-surface-container-low border border-outline-variant rounded-md p-gutter-md text-left flex flex-col gap-1.5 font-body text-body-md">
+        <p><strong class="font-label text-primary">Order Number:</strong> <span id="modal-order-id" class="font-mono text-mono-sm text-primary">#WV-5</span></p>
+        <p><strong class="font-label text-primary">Estimated Delivery:</strong> <span id="modal-eta">2–4 business days</span></p>
+        <p><strong class="font-label text-primary">Deliver To:</strong> <span id="modal-address" class="text-on-surface-variant"></span></p>
+        <p><strong class="font-label text-primary">Payment:</strong> <span id="modal-payment">Cash on Delivery</span></p>
+      </div>
+
+      <a href="/watches" id="continue-shopping-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center px-6 py-3 rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-secondary transition-colors">
+        Continue Shopping
+      </a>
+    </div>
+  </div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/checkout.js"></script>
+{% endblock %}

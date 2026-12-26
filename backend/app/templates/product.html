@@ -1,0 +1,526 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} — WatchVerse{% endblock %}
+{% block content %}
+  <div class="min-h-[1024px] flex flex-col pb-24">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-dark-banner text-on-dark-banner py-2 px-gutter-md lg:px-page-margin">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-gutter-sm">
+        <div class="flex flex-wrap items-center justify-center gap-gutter-sm font-label text-label-sm">
+          <span>Complimentary Shipping on Orders Over ₹10,000</span>
+          <span class="text-accent-gold" aria-hidden="true">|</span>
+          <button type="button" id="copy-promo-btn" class="inline-flex items-center gap-1.5 hover:text-accent-gold-light transition-colors duration-state-change">
+            <span>Use code</span>
+            <span class="font-mono text-mono-sm px-1.5 py-0.5 rounded-sm bg-accent-gold text-primary font-semibold">TIMELESS10</span>
+            <span>for 10% off</span>
+          </button>
+        </div>
+        <div class="hidden sm:flex items-center gap-gutter-md font-label text-label-sm">
+          <a href="/" class="hover:text-accent-gold-light transition-colors duration-state-change">Home</a>
+          <span class="text-accent-gold" aria-hidden="true">|</span>
+          <a href="/watches" class="hover:text-accent-gold-light transition-colors duration-state-change">All Watches</a>
+          <span class="text-accent-gold" aria-hidden="true">|</span>
+          <span class="tabular-nums">INR ₹ | EN</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-3.5 flex flex-wrap items-center justify-between gap-gutter-md">
+        <!-- Brand Mark -->
+        <a href="/" class="flex items-center gap-2.5 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="shrink-0">
+            <rect width="36" height="36" rx="8" fill="#181614"></rect>
+            <path d="M9 11L13.5 24L18 14L22.5 24L27 11" stroke="#C59B4A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="18" cy="8.5" r="1.5" fill="#EDC06B"></circle>
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-md tracking-wide text-primary leading-none" data-design-text-token="headline-md">WATCHVERSE</span>
+            <span class="font-label text-label-sm text-on-surface-variant tracking-widest uppercase mt-0.5" data-design-text-token="label-sm">Timeless Luxury</span>
+          </div>
+        </a>
+
+        <!-- Inline Navigation Links -->
+        <nav aria-label="Primary navigation" class="hidden xl:flex items-center gap-gutter-lg">
+          <a href="/watches" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">New Arrivals</a>
+          <a href="/watches" class="font-label text-label-lg text-primary border-b-2 border-primary pb-0.5">Men</a>
+          <a href="/watches" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">Women</a>
+          <a href="/watches" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">Collections</a>
+          <a href="/watches" class="font-label text-label-lg text-error hover:text-primary transition-colors duration-state-change">Sale</a>
+        </nav>
+
+        <!-- Search -->
+        <form id="search-form" class="flex-1 max-w-md order-3 lg:order-2 w-full lg:w-auto flex items-center rounded-full border border-outline-variant bg-surface-container-low overflow-hidden focus-within:border-primary">
+          <label class="relative flex items-center flex-1 min-w-0">
+            <span class="sr-only font-label text-label-lg" data-design-text-token="label-lg">Search watches</span>
+            <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
+            <input id="search-input" type="search" placeholder="Search for watches, brands, collections..." class="w-full min-w-0 border-0 bg-transparent pl-10 pr-4 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+          </label>
+        </form>
+
+        <!-- Right Utility Actions -->
+        <div class="flex items-center gap-gutter-sm lg:gap-gutter-md order-2 lg:order-3">
+          <button type="button" id="account-btn" class="inline-flex items-center gap-1.5 px-2 py-1.5 rounded-sm hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md">person</span>
+            <span class="hidden sm:inline font-label text-label-lg" id="account-label" data-design-text-token="label-lg">Account</span>
+          </button>
+
+          <a href="/wishlist" id="wishlist-btn" class="relative inline-flex items-center gap-1.5 px-2 py-1.5 rounded-sm hover:bg-surface-container transition-colors duration-state-change" aria-label="Open wishlist">
+            <span class="material-symbols-outlined text-headline-md">favorite</span>
+            <span class="hidden sm:inline font-label text-label-lg" data-design-text-token="label-lg">Wishlist</span>
+            <span id="wishlist-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">2</span>
+          </a>
+
+          <a href="/checkout" id="cart-btn" class="relative inline-flex items-center gap-1.5 px-2 py-1.5 rounded-sm hover:bg-surface-container transition-colors duration-state-change" aria-label="Open shopping bag">
+            <span class="material-symbols-outlined text-headline-md">shopping_bag</span>
+            <span class="hidden sm:inline font-label text-label-lg" data-design-text-token="label-lg">Bag</span>
+            <span id="cart-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">1</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main PDP Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-lg">
+
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 font-body text-body-md text-on-surface-variant mb-gutter-lg">
+        <a href="/" class="hover:text-primary transition-colors duration-state-change">Home</a>
+        <span class="material-symbols-outlined text-label-lg" aria-hidden="true">chevron_right</span>
+        <a href="/watches" class="hover:text-primary transition-colors duration-state-change">Watches</a>
+        <span class="material-symbols-outlined text-label-lg" aria-hidden="true">chevron_right</span>
+        <a id="breadcrumb-gender" href="/watches?gender=Men" class="hover:text-primary transition-colors duration-state-change">Men</a>
+        <span class="material-symbols-outlined text-label-lg" aria-hidden="true">chevron_right</span>
+        <a id="breadcrumb-cat" href="/watches?category=Automatic" class="hover:text-primary transition-colors duration-state-change">Automatic</a>
+        <span class="material-symbols-outlined text-label-lg" aria-hidden="true">chevron_right</span>
+        <span id="breadcrumb-title" class="text-primary font-semibold">Sovereign Chronograph</span>
+      </nav>
+
+      <!-- 2-Column Product Hero -->
+      <section aria-label="Product overview" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left Column: Vertical Thumbnails + Main Image -->
+        <div class="lg:col-span-7 flex flex-col-reverse sm:flex-row gap-gutter-md">
+
+          <!-- Vertical Thumbnail Rail -->
+          <div class="flex sm:flex-col gap-gutter-sm shrink-0">
+            <div id="thumb-rail" class="flex sm:flex-col gap-gutter-sm overflow-x-auto sm:overflow-visible">
+              <button type="button" data-thumb-idx="0" class="thumb-btn w-16 h-16 sm:w-20 sm:h-20 rounded-md overflow-hidden border-2 border-accent-gold bg-dark-banner p-0.5 transition-all duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" aria-label="View main angle">
+                <img src="/static/images/watches/midnight-sovereign.jpg" alt="Midnight Sovereign main view" class="w-full h-full object-cover rounded-sm">
+              </button>
+              <button type="button" data-thumb-idx="1" class="thumb-btn w-16 h-16 sm:w-20 sm:h-20 rounded-md overflow-hidden border border-outline-variant bg-dark-banner p-0.5 hover:border-primary transition-all duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" aria-label="View dial macro">
+                <img src="/static/images/watches/midnight-sovereign-2.jpg" alt="Midnight Sovereign dial macro" class="w-full h-full object-cover rounded-sm">
+              </button>
+              <button type="button" data-thumb-idx="2" class="thumb-btn w-16 h-16 sm:w-20 sm:h-20 rounded-md overflow-hidden border border-outline-variant bg-dark-banner p-0.5 hover:border-primary transition-all duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" aria-label="View side profile">
+                <img src="/static/images/watches/midnight-sovereign-3.jpg" alt="Midnight Sovereign side profile" class="w-full h-full object-cover rounded-sm">
+              </button>
+              <button type="button" data-thumb-idx="3" class="thumb-btn w-16 h-16 sm:w-20 sm:h-20 rounded-md overflow-hidden border border-outline-variant bg-dark-banner p-0.5 hover:border-primary transition-all duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" aria-label="View clasp detail">
+                <img src="/static/images/watches/midnight-sovereign-4.jpg" alt="Midnight Sovereign clasp detail" class="w-full h-full object-cover rounded-sm">
+              </button>
+            </div>
+
+            <!-- 360 View & Video Triggers -->
+            <div class="flex sm:flex-col gap-gutter-xs sm:mt-gutter-sm">
+              <button type="button" id="open-360-btn" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-md border border-outline-variant bg-surface-card hover:bg-surface-container font-label text-label-sm text-on-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md text-secondary">360</span>
+                <span>360° View</span>
+              </button>
+              <button type="button" id="open-video-btn" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-md border border-outline-variant bg-surface-card hover:bg-surface-container font-label text-label-sm text-on-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md text-secondary">play_circle</span>
+                <span>Video</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Main Gallery Stage -->
+          <div class="relative flex-1 rounded-lg overflow-hidden bg-dark-banner border border-outline-variant aspect-[4/3] sm:aspect-square lg:aspect-[5/4] group">
+            <img id="main-product-img" src="/static/images/watches/midnight-sovereign.jpg" alt="Midnight Sovereign Automatic Chronograph" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+
+            <!-- Bestseller Badge -->
+            <span id="product-badge" class="absolute top-4 left-4 px-3 py-1 rounded-sm bg-dark-banner/90 border border-accent-gold/50 text-accent-gold-light font-label text-label-sm tracking-widest uppercase">BESTSELLER</span>
+
+            <!-- Slide Dots -->
+            <div id="gallery-dots" class="absolute bottom-4 left-4 flex items-center gap-1.5">
+              <button type="button" data-dot-idx="0" class="gallery-dot w-2.5 h-2.5 rounded-full bg-accent-gold transition-all" aria-label="Image 1"></button>
+              <button type="button" data-dot-idx="1" class="gallery-dot w-2 h-2 rounded-full bg-on-dark-banner/50 hover:bg-on-dark-banner transition-all" aria-label="Image 2"></button>
+              <button type="button" data-dot-idx="2" class="gallery-dot w-2 h-2 rounded-full bg-on-dark-banner/50 hover:bg-on-dark-banner transition-all" aria-label="Image 3"></button>
+              <button type="button" data-dot-idx="3" class="gallery-dot w-2 h-2 rounded-full bg-on-dark-banner/50 hover:bg-on-dark-banner transition-all" aria-label="Image 4"></button>
+            </div>
+
+            <!-- Zoom & Wishlist Floating Buttons -->
+            <div class="absolute bottom-4 right-4 flex items-center gap-2">
+              <button type="button" id="zoom-img-btn" class="w-10 h-10 rounded-full bg-dark-banner/80 border border-on-dark-banner/25 text-on-dark-banner hover:bg-dark-banner flex items-center justify-center transition-colors duration-state-change" aria-label="Zoom product image">
+                <span class="material-symbols-outlined text-title-md">fullscreen</span>
+              </button>
+              <button type="button" id="hero-wishlist-btn" class="w-10 h-10 rounded-full bg-dark-banner/80 border border-on-dark-banner/25 text-on-dark-banner hover:bg-dark-banner flex items-center justify-center transition-colors duration-state-change" aria-label="Toggle wishlist">
+                <span id="hero-wishlist-icon" class="material-symbols-outlined text-title-md">favorite</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Product Buy Box -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <!-- Brand & Collection Eyebrow -->
+          <div class="flex items-center gap-2 font-label text-label-sm tracking-widest uppercase text-secondary">
+            <span id="product-brand">WATCHVERSE</span>
+            <span class="text-outline" aria-hidden="true">|</span>
+            <span id="product-collection">SOVEREIGN COLLECTION</span>
+          </div>
+
+          <!-- Title & Subtitle -->
+          <div>
+            <h1 id="product-title" class="font-display text-display-lg text-primary leading-tight" data-design-text-token="display-lg">Midnight Sovereign</h1>
+            <p id="product-subtitle" class="font-headline text-headline-md text-on-surface mt-0.5" data-design-text-token="headline-md">Automatic Chronograph</p>
+            <p id="product-quick-specs" class="font-body text-body-md text-on-surface-variant mt-1.5">41mm • Black Dial • Steel Bracelet</p>
+          </div>
+
+          <!-- Rating & Social Proof -->
+          <div class="flex flex-wrap items-center gap-gutter-sm pb-3 border-b border-outline-variant">
+            <div id="product-stars" class="flex items-center gap-0.5 text-accent-gold" aria-label="4.8 out of 5 stars">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings:&#39;FILL&#39; 1">star</span>
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings:&#39;FILL&#39; 1">star</span>
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings:&#39;FILL&#39; 1">star</span>
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings:&#39;FILL&#39; 1">star</span>
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings:&#39;FILL&#39; 1">star_half</span>
+            </div>
+            <span id="product-rating" class="font-label text-label-lg text-primary tabular-nums">4.8</span>
+            <span class="text-outline" aria-hidden="true">|</span>
+            <button type="button" id="jump-reviews-btn" class="font-body text-body-md text-on-surface underline decoration-outline hover:text-secondary transition-colors">324 Reviews</button>
+            <span class="inline-flex items-center gap-1.5 font-body text-body-md text-on-surface-variant">
+              <span class="w-2 h-2 rounded-full bg-accent-gold inline-block"></span>
+              <span>2.1k+ bought in past month</span>
+            </span>
+          </div>
+
+          <!-- Price Block -->
+          <div>
+            <div class="flex flex-wrap items-baseline gap-gutter-sm">
+              <span id="product-price" class="font-headline text-display-lg text-primary tabular-nums">₹42,999</span>
+              <span id="product-mrp" class="font-body text-headline-md text-on-surface-variant line-through tabular-nums">₹64,999</span>
+              <span id="product-discount" class="px-2.5 py-1 rounded-sm bg-success-container text-on-success-container font-label text-label-sm font-semibold">34% OFF</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant mt-0.5">Inclusive of all taxes</p>
+          </div>
+
+          <!-- EMI Strip -->
+          <button type="button" id="emi-modal-btn" class="w-full flex items-center justify-between gap-gutter-sm px-3.5 py-2.5 rounded-md bg-surface-container border border-outline-variant hover:border-secondary transition-colors duration-state-change text-left">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="material-symbols-outlined text-title-md text-secondary shrink-0">credit_card</span>
+              <span class="font-body text-body-md text-on-surface truncate">
+                EMI starts at <strong id="emi-amount" class="font-semibold tabular-nums">₹3,583/month</strong> with <span class="text-secondary underline">No Cost EMI</span>
+              </span>
+            </div>
+            <span class="material-symbols-outlined text-title-md text-on-surface-variant shrink-0">chevron_right</span>
+          </button>
+
+          <!-- Pincode Delivery Checker -->
+          <div class="p-3.5 rounded-md bg-surface-card border border-outline-variant flex flex-col gap-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-title-md text-on-surface-variant">location_on</span>
+                <span class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Check Delivery</span>
+              </div>
+              <form id="pincode-form" class="flex items-center gap-1.5 flex-1 max-w-xs min-w-0">
+                <label for="pincode-input" class="sr-only font-label text-label-lg" data-design-text-token="label-lg">Enter 6-digit pincode</label>
+                <input id="pincode-input" type="text" maxlength="6" value="" placeholder="Enter pincode" class="w-full min-w-0 rounded-sm border border-outline bg-surface-container-low px-3 py-1.5 font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-0">
+                <button type="submit" class="px-3.5 py-1.5 rounded-sm bg-primary text-on-primary font-label text-label-sm hover:bg-secondary transition-colors duration-state-change shrink-0">Check</button>
+              </form>
+            </div>
+            <p id="pincode-result" class="flex items-center gap-1.5 font-body text-body-md text-success" hidden>
+              <span class="material-symbols-outlined text-title-md">check</span>
+              <span>Delivery by Tomorrow, Dec 26 • Free Express Shipping</span>
+            </p>
+          </div>
+
+          <!-- 4-Icon Guarantee Strip -->
+          <div class="grid grid-cols-4 gap-gutter-xs py-3 border-y border-outline-variant text-center">
+            <div class="flex flex-col items-center gap-1">
+              <span class="material-symbols-outlined text-headline-md text-secondary">verified_user</span>
+              <span class="font-label text-label-sm text-on-surface">5-Year Warranty</span>
+            </div>
+            <div class="flex flex-col items-center gap-1">
+              <span class="material-symbols-outlined text-headline-md text-secondary">diamond</span>
+              <span class="font-label text-label-sm text-on-surface">100% Authentic</span>
+            </div>
+            <div class="flex flex-col items-center gap-1">
+              <span class="material-symbols-outlined text-headline-md text-secondary">published_with_changes</span>
+              <span class="font-label text-label-sm text-on-surface">14-Day Easy Returns</span>
+            </div>
+            <div class="flex flex-col items-center gap-1">
+              <span class="material-symbols-outlined text-headline-md text-secondary">water_drop</span>
+              <span class="font-label text-label-sm text-on-surface">100m Water Resistant</span>
+            </div>
+          </div>
+
+          <!-- 4-Column Quick Spec Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-on-surface-variant">Case Size</span>
+              <span id="spec-case" class="font-label text-label-lg text-primary" data-design-text-token="label-lg">41mm</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-on-surface-variant">Movement</span>
+              <span id="spec-movement" class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Automatic</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-on-surface-variant">Dial</span>
+              <span id="spec-dial" class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Black Sunburst</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-on-surface-variant">Strap</span>
+              <span id="spec-strap" class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Steel Bracelet</span>
+            </div>
+          </div>
+
+          <!-- Qty Stepper + Wishlist + Share -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-1">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Qty</span>
+              <div class="inline-flex items-center rounded-sm border border-outline bg-surface-card">
+                <button type="button" id="qty-dec" class="w-9 h-9 flex items-center justify-center hover:bg-surface-container text-primary transition-colors" aria-label="Decrease quantity">
+                  <span class="material-symbols-outlined text-title-md">remove</span>
+                </button>
+                <span id="qty-val" class="w-10 text-center font-label text-label-lg tabular-nums">1</span>
+                <button type="button" id="qty-inc" class="w-9 h-9 flex items-center justify-center hover:bg-surface-container text-primary transition-colors" aria-label="Increase quantity">
+                  <span class="material-symbols-outlined text-title-md">add</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-md">
+              <button type="button" id="buybox-wishlist-btn" class="inline-flex items-center gap-1.5 font-label text-label-lg text-on-surface hover:text-secondary transition-colors">
+                <span id="buybox-wishlist-icon" class="material-symbols-outlined text-title-md">favorite_border</span>
+                <span id="buybox-wishlist-text">Add to Wishlist</span>
+              </button>
+              <button type="button" id="share-btn" class="inline-flex items-center gap-1.5 font-label text-label-lg text-on-surface hover:text-secondary transition-colors">
+                <span class="material-symbols-outlined text-title-md">share</span>
+                <span>Share</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Primary Action Buttons -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <button type="button" id="add-to-cart-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">
+              <span>Add to Cart</span>
+              <span class="material-symbols-outlined text-title-md">shopping_bag</span>
+            </button>
+            <a href="/checkout" id="buy-now-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-sm border border-primary bg-surface text-primary font-label text-label-lg hover:bg-surface-container-high transition-colors duration-state-change">
+              <span>Buy Now</span>
+              <span class="material-symbols-outlined text-title-md">bolt</span>
+            </a>
+          </div>
+
+          <!-- Trust Footer -->
+          <div class="flex flex-wrap items-center gap-gutter-md font-body text-body-md text-on-surface-variant">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant">lock</span>
+              <span>Secure Payments</span>
+            </span>
+            <span aria-hidden="true">•</span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant">local_shipping</span>
+              <span>Ships in 24 Hours from Mumbai</span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Highlights + Tabbed Info Bar -->
+      <section aria-label="Product specifications and reviews" id="details-section" class="mt-section border-t border-outline-variant pt-gutter-lg">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant">
+          <!-- 3 Craft Highlights -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-headline-md text-secondary">watch</span>
+              <div class="flex flex-col">
+                <span class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Swiss Automatic Movement</span>
+                <span class="font-body text-body-md text-on-surface-variant">28,800 vibrations/hour</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-headline-md text-secondary">shield</span>
+              <div class="flex flex-col">
+                <span class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Sapphire Crystal</span>
+                <span class="font-body text-body-md text-on-surface-variant">Scratch-resistant AR coated</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-headline-md text-secondary">featured_seasonal_and_gifts</span>
+              <div class="flex flex-col">
+                <span class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Signature Gift Box &amp;</span>
+                <span class="font-body text-body-md text-on-surface-variant">Certificate Included</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Tab Triggers -->
+          <div role="tablist" aria-label="Product detail tabs" class="flex flex-wrap items-center gap-gutter-lg">
+            <button type="button" role="tab" aria-selected="true" data-tab="description" class="pdp-tab pb-2 border-b-2 border-accent-gold font-label text-label-lg text-primary transition-colors">Description</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="specifications" class="pdp-tab pb-2 border-b-2 border-transparent font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors">Specifications</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="reviews" id="tab-reviews-btn" class="pdp-tab pb-2 border-b-2 border-transparent font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors">Reviews</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="warranty" class="pdp-tab pb-2 border-b-2 border-transparent font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors">Warranty</button>
+          </div>
+        </div>
+
+        <!-- Tab Panels -->
+        <div class="pt-gutter-lg">
+          <!-- Description Tab -->
+          <div id="tab-panel-description" class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+            <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+              <h2 class="font-headline text-headline-lg text-primary" data-design-text-token="headline-lg">Engineered for Precision &amp; Presence</h2>
+              <p id="product-desc" class="font-body text-body-lg text-on-surface leading-relaxed">
+                The Midnight Sovereign Automatic Chronograph pairs a 41mm brushed 316L stainless steel case with a deep sunburst black dial and warm gold-toned tachymeter accents. Driven by a 26-jewel Swiss automatic caliber beating at 28,800 vph, it delivers a 48-hour power reserve visible through an exhibition sapphire caseback.
+              </p>
+              <ul id="product-highlights" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm pt-2">
+                <li class="flex items-start gap-2 font-body text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-title-md text-success shrink-0">check_circle</span>
+                  <span>Anti-reflective domed sapphire crystal</span>
+                </li>
+                <li class="flex items-start gap-2 font-body text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-title-md text-success shrink-0">check_circle</span>
+                  <span>Super-LumiNova hands &amp; baton indices</span>
+                </li>
+                <li class="flex items-start gap-2 font-body text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-title-md text-success shrink-0">check_circle</span>
+                  <span>100m (10 ATM) water resistance with screw-down crown</span>
+                </li>
+                <li class="flex items-start gap-2 font-body text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-title-md text-success shrink-0">check_circle</span>
+                  <span>Solid-link steel bracelet with butterfly deployment clasp</span>
+                </li>
+              </ul>
+            </div>
+            <div class="lg:col-span-5 bg-surface-container rounded-md p-gutter-lg border border-outline-variant flex flex-col gap-gutter-sm">
+              <h3 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">What’s in the Box</h3>
+              <ul class="flex flex-col gap-2 font-body text-body-md text-on-surface">
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-secondary">inventory_2</span><span id="box-watch-name">Midnight Sovereign Automatic Chronograph</span></li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-secondary">workspace_premium</span><span>Numbered Certificate of Authenticity</span></li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-secondary">menu_book</span><span>5-Year International Warranty Card &amp; Manual</span></li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-secondary">cleaning_services</span><span>Microfiber Polishing Cloth &amp; Travel Pouch</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Specifications Tab -->
+          <div id="tab-panel-specifications" class="tab-panel" hidden>
+            <div id="specs-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg bg-surface-card border border-outline-variant rounded-md p-gutter-lg"></div>
+          </div>
+
+          <!-- Reviews Tab -->
+          <div id="tab-panel-reviews" class="tab-panel" hidden>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+              <div class="lg:col-span-4 bg-surface-card border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex items-baseline gap-3">
+                  <span id="reviews-avg" class="font-display text-display-xl text-primary tabular-nums">4.8</span>
+                  <div>
+                    <div id="reviews-stars" class="flex items-center text-accent-gold">
+                      <span class="material-symbols-outlined text-title-md" style="font-variation-settings:&#39;FILL&#39; 1">star</span>
+                      <span class="material-symbols-outlined text-title-md" style="font-variation-settings:&#39;FILL&#39; 1">star</span>
+                      <span class="material-symbols-outlined text-title-md" style="font-variation-settings:&#39;FILL&#39; 1">star</span>
+                      <span class="material-symbols-outlined text-title-md" style="font-variation-settings:&#39;FILL&#39; 1">star</span>
+                      <span class="material-symbols-outlined text-title-md" style="font-variation-settings:&#39;FILL&#39; 1">star_half</span>
+                    </div>
+                    <p id="reviews-count-label" class="font-body text-body-md text-on-surface-variant">Based on 0 verified reviews</p>
+                  </div>
+                </div>
+                <form id="review-form" class="flex flex-col gap-2.5 pt-3 border-t border-outline-variant">
+                  <span class="font-label text-label-lg text-primary">Write a Review</span>
+                  <select id="review-rating" aria-label="Your rating" class="w-full min-w-0 rounded-sm border border-outline bg-surface-container-low px-3 py-2 font-body text-body-md">
+                    <option value="5">★★★★★ — Excellent</option>
+                    <option value="4">★★★★ — Very Good</option>
+                    <option value="3">★★★ — Good</option>
+                    <option value="2">★★ — Fair</option>
+                    <option value="1">★ — Poor</option>
+                  </select>
+                  <input id="review-author" type="text" required placeholder="Your name" class="w-full min-w-0 rounded-sm border border-outline bg-surface-container-low px-3 py-2 font-body text-body-md">
+                  <textarea id="review-text" rows="2" required placeholder="Share your experience..." class="w-full min-w-0 rounded-sm border border-outline bg-surface-container-low px-3 py-2 font-body text-body-md"></textarea>
+                  <button type="submit" class="px-4 py-2 rounded-sm bg-primary text-on-primary font-label text-label-sm hover:bg-secondary transition-colors">Submit Review</button>
+                </form>
+              </div>
+              <div id="reviews-list" class="lg:col-span-8 flex flex-col gap-gutter-md">
+              </div>
+            </div>
+          </div>
+
+          <!-- Warranty Tab -->
+          <div id="tab-panel-warranty" class="tab-panel" hidden>
+            <div class="bg-surface-card border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <h3 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">5-Year International WatchVerse Warranty</h3>
+              <p class="font-body text-body-lg text-on-surface">Every WatchVerse timepiece is backed by a comprehensive 60-month movement and manufacturing warranty valid across all authorized WatchVerse boutiques in India and worldwide.</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+                <div class="p-gutter-md rounded-sm bg-surface-container">
+                  <span class="font-label text-label-lg text-primary">Covered</span>
+                  <p class="font-body text-body-md text-on-surface-variant mt-1">Automatic caliber accuracy, chronograph pushers, water-resistance seals, and clasp mechanics.</p>
+                </div>
+                <div class="p-gutter-md rounded-sm bg-surface-container">
+                  <span class="font-label text-label-lg text-primary">Complimentary Service</span>
+                  <p class="font-body text-body-md text-on-surface-variant mt-1">Free ultrasonic bracelet cleaning and pressure testing every 12 months at any boutique.</p>
+                </div>
+                <div class="p-gutter-md rounded-sm bg-surface-container">
+                  <span class="font-label text-label-lg text-primary">Concierge Pickup</span>
+                  <p class="font-body text-body-md text-on-surface-variant mt-1">Insured doorstep pickup and drop for warranty servicing across 18,000+ Indian pincodes.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- You May Also Like -->
+      <section aria-label="You may also like" class="mt-section">
+        <div class="flex items-center justify-between gap-gutter-md mb-gutter-lg">
+          <h2 class="font-display text-display-lg text-primary" data-design-text-token="display-lg">You May Also Like</h2>
+          <a href="/watches" class="inline-flex items-center gap-1 font-label text-label-lg text-secondary hover:text-primary transition-colors">
+            <span>View All Similar Watches</span>
+            <span class="material-symbols-outlined text-title-md">chevron_right</span>
+          </a>
+        </div>
+
+        <div id="related-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark-banner text-on-dark-banner mt-section py-gutter-xl px-gutter-md lg:px-page-margin border-t border-outline-variant">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-2.5">
+          <span class="font-headline text-headline-md text-accent-gold-light">WATCHVERSE</span>
+          <span class="font-body text-body-md text-on-dark-banner/70">© 2026 WatchVerse Horology. All rights reserved.</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-lg font-label text-label-sm">
+          <a href="/" class="hover:text-accent-gold-light transition-colors">Home</a>
+          <a href="/watches" class="hover:text-accent-gold-light transition-colors">All Collections</a>
+          <button type="button" id="footer-ai-btn" class="text-accent-gold-light hover:underline">Ask WatchVerse AI</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+    {% include "partials/ai_widget.html" %}
+    {% include "partials/cart_drawer.html" %}
+    {% include "partials/wishlist_drawer.html" %}
+    {% include "partials/quickview.html" %}
+    {% include "partials/account_modal.html" %}
+    <!-- 360 / Video / Zoom / EMI / Buy Now Modal -->
+  <div id="utility-modal-backdrop" hidden class="fixed inset-0 z-50 bg-dark-banner/70 backdrop-blur-xs flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-xl bg-surface rounded-lg border border-outline-variant overflow-hidden shadow-2xl">
+      <div class="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between">
+        <h3 id="utility-modal-title" class="font-headline text-headline-md text-primary">Detail View</h3>
+        <button type="button" id="close-utility-modal" class="p-1.5 rounded-sm hover:bg-surface-container" aria-label="Close modal">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div id="utility-modal-body" class="p-gutter-lg"></div>
+    </div>
+  </div>
+    {% include "partials/toast.html" %}
+  </div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/product.js"></script>
+{% endblock %}

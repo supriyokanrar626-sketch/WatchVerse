@@ -1,0 +1,14 @@
+<!-- Slide-over Wishlist Drawer -->
+    <div id="wishlist-drawer-backdrop" class="fixed inset-0 z-50 bg-primary/50 flex justify-end" hidden>
+      <div class="w-full max-w-md bg-surface h-full flex flex-col justify-between shadow-2xl border-l border-outline-variant">
+        <div class="p-gutter-lg border-b border-outline-variant flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-primary">Your Wishlist</h2>
+          <button type="button" id="close-wishlist-btn" aria-label="Close wishlist" class="w-9 h-9 rounded-full hover:bg-surface-container flex items-center justify-center">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <div id="wishlist-items-list" class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md"></div>
+      </div>
+    </div>
+
+    

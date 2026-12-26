@@ -1,0 +1,25 @@
+<!-- Account & Track Order Modal -->
+    <div id="account-modal-backdrop" class="fixed inset-0 z-50 bg-primary/50 flex items-center justify-center p-gutter-md" hidden>
+      <div class="bg-surface border border-outline-variant rounded-lg max-w-md w-full p-gutter-lg shadow-2xl">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-headline text-headline-md text-primary" id="account-modal-title">WatchVerse Account</h3>
+          <button type="button" id="close-account-btn" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-surface-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md">close</span>
+          </button>
+        </div>
+        <form id="account-form" class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-lg text-on-surface">Full Name</span>
+            <input id="account-name-input" type="text" required placeholder="Aarav Sen" class="rounded-sm border border-outline bg-surface-card px-3 py-2 font-body text-body-md text-on-surface">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-lg text-on-surface">Email or Mobile</span>
+            <input id="account-email-input" type="text" required placeholder="aarav@example.in" class="rounded-sm border border-outline bg-surface-card px-3 py-2 font-body text-body-md text-on-surface">
+          </label>
+          <button type="submit" class="w-full py-2.5 rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-on-surface-variant transition-colors duration-state-change">Sign In &amp; Unlock VERSE10</button>
+        </form>
+        <button type="button" id="account-signout-btn" class="w-full mt-3 py-2 rounded-sm border border-outline text-on-surface-variant font-label text-label-sm hover:border-primary hidden">Sign Out</button>
+      </div>
+    </div>
+
+    

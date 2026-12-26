@@ -1,0 +1,464 @@
+/* WatchVerse — app-wide refinements layered on top of Tailwind (Play CDN). */
+
+:root {
+  --wv-gold: #c59b4a;
+  --wv-gold-light: #edc06b;
+  --wv-ink: #181614;
+  --wv-surface: #faf8f5;
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  text-rendering: optimizeLegibility;
+}
+
+/* Icons default axis values (individual elements may override FILL inline). */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid var(--wv-gold);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------------- */
+/* Scrollbars                                                                */
+/* ------------------------------------------------------------------------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d6c39a transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d9ccb2;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--wv-gold);
+}
+
+#ai-messages,
+#cart-items-list,
+#wishlist-items-list,
+#orders-modal-body,
+#checkout-order-items,
+#utility-modal-body {
+  scrollbar-gutter: stable;
+}
+
+/* ------------------------------------------------------------------------- */
+/* Generic helpers                                                           */
+/* ------------------------------------------------------------------------- */
+[hidden] {
+  display: none !important;
+}
+
+.wv-noscroll {
+  overflow: hidden;
+}
+
+.wv-fade-in {
+  animation: wvFadeIn 0.28s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.wv-pop {
+  animation: wvPop 0.22s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes wvFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes wvPop {
+  from { opacity: 0; transform: scale(0.96) translateY(6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Toast banner */
+#toast-banner:not([hidden]) {
+  animation: wvToastIn 0.25s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes wvToastIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Drawers / modals slide-in */
+#ai-drawer:not([hidden]),
+#cart-drawer-backdrop:not([hidden]) > div:last-child,
+#wishlist-drawer-backdrop:not([hidden]) > div:last-child,
+#quickview-backdrop:not([hidden]) > div:last-child,
+#orders-modal-backdrop:not([hidden]) > div:last-child {
+  animation: wvDrawerIn 0.26s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+#account-modal-backdrop:not([hidden]) > div,
+#order-success-modal:not([hidden]) > div,
+#utility-modal-backdrop:not([hidden]) > div {
+  animation: wvPop 0.24s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+#cart-drawer-backdrop:not([hidden]),
+#wishlist-drawer-backdrop:not([hidden]),
+#quickview-backdrop:not([hidden]),
+#account-modal-backdrop:not([hidden]),
+#order-success-modal:not([hidden]),
+#utility-modal-backdrop:not([hidden]),
+#orders-modal-backdrop:not([hidden]) {
+  animation: wvOverlayIn 0.2s ease-out both;
+}
+
+@keyframes wvDrawerIn {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes wvOverlayIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Loading shimmer for grids while fetching */
+.wv-loading {
+  opacity: 0.55;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+/* Line clamp fallback */
+.wv-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.wv-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ------------------------------------------------------------------------- */
+/* AI concierge drawer                                                       */
+/* ------------------------------------------------------------------------- */
+#ai-messages {
+  overscroll-behavior: contain;
+}
+
+#ai-messages .ai-real-msg {
+  display: contents;
+}
+
+#ai-chips {
+  overflow-x: auto;
+  flex-wrap: nowrap !important;
+  scrollbar-width: none;
+}
+
+#ai-chips::-webkit-scrollbar {
+  display: none;
+}
+
+#ai-chips > button {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+#ai-drawer #ai-messages {
+  background-image: radial-gradient(circle at 100% 0%, rgba(197, 155, 74, 0.08), transparent 45%);
+}
+
+/* ------------------------------------------------------------------------- */
+/* Product detail page                                                       */
+/* ------------------------------------------------------------------------- */
+.thumb-btn.is-active {
+  border-width: 2px;
+  border-color: var(--wv-gold);
+  padding: 2px;
+}
+
+.thumb-btn:not(.is-active) {
+  border-width: 1px;
+  border-color: #e4e2df;
+}
+
+.thumb-btn:not(.is-active):hover {
+  border-color: var(--wv-ink);
+}
+
+.pdp-tab[aria-selected="true"] {
+  border-bottom-color: var(--wv-gold);
+  color: var(--wv-ink);
+}
+
+.pdp-tab[aria-selected="false"] {
+  border-bottom-color: transparent;
+  color: #5e5e5c;
+}
+
+#main-product-img.wv-zoomed {
+  transform: scale(1.9);
+  cursor: zoom-out;
+  transform-origin: center center;
+}
+
+#pincode-result.wv-error {
+  color: #ba1a1a;
+}
+
+/* Utility modal content widgets */
+.wv-360-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 56vh;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #141311;
+  border: 1px solid #e4e2df;
+}
+
+.wv-360-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  pointer-events: none;
+}
+
+.wv-360-range {
+  width: 100%;
+  accent-color: var(--wv-gold);
+  cursor: ew-resize;
+}
+
+.wv-video-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #141311;
+  border: 1px solid #e4e2df;
+}
+
+.wv-video-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.35s ease, transform 6s linear;
+  opacity: 0.85;
+  transform: scale(1.04);
+}
+
+.wv-video-stage.is-playing img {
+  transform: scale(1.12);
+}
+
+.wv-video-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 28px 16px 12px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.78), transparent);
+  color: #faf8f5;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.wv-zoom-wrap {
+  max-height: 60vh;
+  overflow: auto;
+  border-radius: 12px;
+  border: 1px solid #e4e2df;
+  background: #141311;
+}
+
+.wv-zoom-wrap img {
+  display: block;
+  width: 100%;
+  transition: width 0.25s ease;
+}
+
+.wv-emi-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.wv-emi-table th,
+.wv-emi-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid #e4e2df;
+}
+
+.wv-emi-table th {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5e5e5c;
+  font-weight: 600;
+}
+
+.wv-emi-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.wv-emi-table td:last-child,
+.wv-emi-table th:last-child {
+  text-align: right;
+}
+
+/* Gallery dot active state (JS toggles classes) */
+.gallery-dot {
+  cursor: pointer;
+}
+
+/* ------------------------------------------------------------------------- */
+/* Checkout                                                                  */
+/* ------------------------------------------------------------------------- */
+.pay-option {
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pay-option.is-selected {
+  border-width: 2px;
+  border-color: var(--wv-ink);
+  background-color: #f6f3ec;
+}
+
+.pay-option:not(.is-selected) {
+  border-width: 1px;
+  border-color: #e4e2df;
+  background-color: #ffffff;
+}
+
+.pay-option input[type="radio"] {
+  accent-color: var(--wv-ink);
+}
+
+/* Fallback for browsers that support :has */
+@supports selector(:has(*)) {
+  .pay-option:has(input:checked) {
+    border-width: 2px;
+    border-color: var(--wv-ink);
+  }
+}
+
+/* Cart page rows, wishlist rows */
+.wv-line-item {
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.wv-line-item:hover {
+  border-color: #c8c6c4;
+}
+
+/* ------------------------------------------------------------------------- */
+/* Collection grid                                                           */
+/* ------------------------------------------------------------------------- */
+#collection-grid.is-list {
+  grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+}
+
+#collection-grid.is-grid {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+@media (min-width: 640px) {
+  #collection-grid.is-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  #collection-grid.is-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Filter checkbox accents */
+input[type="checkbox"].filter-brand,
+input[type="checkbox"].filter-price,
+input[type="checkbox"].filter-occasion,
+input[type="checkbox"].filter-gender {
+  accent-color: var(--wv-ink);
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+input[type="range"] {
+  accent-color: var(--wv-ink);
+}
+
+/* Collection search / category bar: on mobile the prototype's `w-full` is
+   neutralised by `flex-1`'s zero basis, so force the full-width row. */
+@media (max-width: 1023.98px) {
+  #search-form {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  #search-form #header-category-select {
+    max-width: 48%;
+    text-overflow: ellipsis;
+  }
+}
+
+/* ------------------------------------------------------------------------- */
+/* Mobile header nav (checkout / wishlist pill nav is wider than 375px)       */
+/* ------------------------------------------------------------------------- */
+@media (max-width: 639px) {
+  header nav[aria-label="Primary navigation"] {
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 2px;
+  }
+
+  header nav[aria-label="Primary navigation"] > a,
+  header nav[aria-label="Primary navigation"] > button,
+  header nav[aria-label="Primary navigation"] > span {
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+    font-size: 13px !important;
+    line-height: 1.25rem !important;
+  }
+}
+
+/* ------------------------------------------------------------------------- */
+/* Motion preferences                                                        */
+/* ------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

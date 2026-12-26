@@ -1,0 +1,640 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WatchVerse — All Watches &amp; Collections</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f62c1e7e9b37b87b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#181614',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F2F0ED',
+        'on-primary-container': '#181614',
+        'secondary': '#7B5809',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEFD7',
+        'on-secondary-container': '#271900',
+        'accent-gold': '#C59B4A',
+        'accent-gold-light': '#EDC06B',
+        'surface': '#FAF8F5',
+        'surface-container-low': '#F6F3EC',
+        'surface-container': '#F2EFE7',
+        'surface-container-high': '#E9E4D9',
+        'surface-card': '#FFFFFF',
+        'on-surface': '#1B1C1A',
+        'on-surface-variant': '#5E5E5C',
+        'outline': '#C8C6C4',
+        'outline-variant': '#E4E2DF',
+        'dark-banner': '#141311',
+        'on-dark-banner': '#FAF8F5',
+        'success': '#1F7A4C',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4EC',
+        'on-success-container': '#11472B',
+        'warning': '#8C5A00',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+  <div class="min-h-[1024px] flex flex-col pb-24" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-dark-banner text-on-dark-banner py-2 px-gutter-md lg:px-page-margin">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-gutter-sm">
+        <div class="flex flex-wrap items-center justify-center gap-gutter-sm font-label text-label-sm">
+          <span>Complimentary insured shipping on orders over ₹25,000</span>
+          <span class="text-accent-gold" aria-hidden="true">|</span>
+          <button type="button" id="copy-promo-btn" class="inline-flex items-center gap-1.5 hover:text-accent-gold-light transition-colors duration-state-change">
+            <span>Use code</span>
+            <span class="font-mono text-mono-sm px-1.5 py-0.5 rounded-sm bg-accent-gold text-primary font-semibold">TIMELESS10</span>
+            <span>for an extra 10% off</span>
+          </button>
+        </div>
+        <div class="hidden sm:flex items-center gap-gutter-md font-label text-label-sm">
+          <a href="../watchverse-home/WatchVerseHome.html" class="hover:text-accent-gold-light transition-colors duration-state-change">Home</a>
+          <span class="text-accent-gold" aria-hidden="true">|</span>
+          <span class="tabular-nums">INR ₹ | EN</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Header (matching Reference Image) -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-3.5 flex flex-wrap items-center justify-between gap-gutter-md">
+        <!-- Brand Mark -->
+        <a href="../watchverse-home/WatchVerseHome.html" class="flex items-center gap-2.5 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="shrink-0">
+            <rect width="36" height="36" rx="8" fill="#181614"></rect>
+            <path d="M9 11L13.5 24L18 14L22.5 24L27 11" stroke="#C59B4A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="18" cy="8.5" r="1.5" fill="#EDC06B"></circle>
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-md tracking-wide text-primary leading-none" data-design-text-token="headline-md">WATCHVERSE</span>
+            <span class="font-label text-label-sm text-on-surface-variant tracking-widest uppercase mt-0.5" data-design-text-token="label-sm">Timeless Elegance</span>
+          </div>
+        </a>
+
+        <!-- Inline Navigation Links -->
+        <nav aria-label="Collection quick links" class="hidden xl:flex items-center gap-gutter-lg">
+          <button type="button" data-quick-nav="new" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">New Arrivals</button>
+          <button type="button" data-quick-nav="Men" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">Men</button>
+          <button type="button" data-quick-nav="Women" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">Women</button>
+          <button type="button" data-quick-nav="luxury" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">Luxury</button>
+          <button type="button" data-quick-nav="all" class="font-label text-label-lg text-primary border-b-2 border-primary pb-0.5">Collections</button>
+          <button type="button" data-quick-nav="sale" class="font-label text-label-lg text-error hover:text-primary transition-colors duration-state-change">Sale</button>
+        </nav>
+
+        <!-- Search + Category Dropdown -->
+        <form id="search-form" class="flex-1 max-w-md order-3 lg:order-2 w-full lg:w-auto flex items-center rounded-full border border-outline-variant bg-surface-container-low overflow-hidden focus-within:border-primary">
+          <label class="relative flex items-center flex-1 min-w-0">
+            <span class="sr-only font-label text-label-lg" data-design-text-token="label-lg">Search watches</span>
+            <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
+            <input id="search-input" type="search" placeholder="Search for watches, brands, collections..." class="w-full min-w-0 border-0 bg-transparent pl-10 pr-2 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+          </label>
+          <select id="header-category-select" aria-label="Category filter" class="border-0 border-l border-outline-variant bg-transparent py-2 pl-3 pr-7 font-label text-label-sm text-on-surface focus:ring-0">
+            <option value="all">All Categories</option>
+            <option value="Automatic">Automatic</option>
+            <option value="Chronograph">Chronograph</option>
+            <option value="Quartz">Quartz</option>
+            <option value="Smart">Smart</option>
+          </select>
+        </form>
+
+        <!-- Right Utility Actions -->
+        <div class="flex items-center gap-gutter-sm lg:gap-gutter-md order-2 lg:order-3">
+          <button type="button" id="account-btn" class="inline-flex items-center gap-1.5 px-2 py-1.5 rounded-sm hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md">person</span>
+            <span class="hidden sm:inline font-label text-label-lg" id="account-label" data-design-text-token="label-lg">Account</span>
+          </button>
+
+          <a href="../watchverse-wishlist/WatchVerseWishlist.html" id="wishlist-btn" class="relative inline-flex items-center gap-1.5 px-2 py-1.5 rounded-sm hover:bg-surface-container transition-colors duration-state-change" aria-label="Open wishlist">
+            <span class="material-symbols-outlined text-headline-md">favorite</span>
+            <span class="hidden sm:inline font-label text-label-lg" data-design-text-token="label-lg">Wishlist</span>
+            <span id="wishlist-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">2</span>
+          </a>
+
+          <a href="../watchverse-checkout/WatchVerseCheckout.html" id="cart-btn" class="relative inline-flex items-center gap-1.5 px-2 py-1.5 rounded-sm hover:bg-surface-container transition-colors duration-state-change" aria-label="Open shopping bag">
+            <span class="material-symbols-outlined text-headline-md">shopping_bag</span>
+            <span class="hidden sm:inline font-label text-label-lg" data-design-text-token="label-lg">Bag</span>
+            <span id="cart-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">1</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Collection Body -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-lg">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-body text-body-md text-on-surface-variant mb-gutter-md">
+        <a href="../watchverse-home/WatchVerseHome.html" class="hover:text-primary transition-colors duration-state-change">Home</a>
+        <span class="material-symbols-outlined text-label-lg" aria-hidden="true">chevron_right</span>
+        <span class="text-primary font-semibold">Watches</span>
+      </nav>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left Filter Sidebar (matching Image + Titan Facets) -->
+        <aside aria-label="Watch filters" class="lg:col-span-3 flex flex-col gap-gutter-md">
+          <div class="bg-surface-card border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between pb-3 border-b border-outline-variant">
+              <h2 class="font-headline text-headline-md text-primary">Filters</h2>
+              <button type="button" id="clear-all-filters-btn" class="inline-flex items-center gap-1 font-label text-label-sm text-secondary hover:text-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">close</span>
+                <span>Clear All</span>
+              </button>
+            </div>
+
+            <!-- Brand Filter Group -->
+            <details open class="border-b border-outline-variant pb-3">
+              <summary class="flex items-center justify-between cursor-pointer font-title text-title-md text-primary list-none">
+                <span>Brand</span>
+                <span class="material-symbols-outlined text-title-md text-on-surface-variant">expand_less</span>
+              </summary>
+              <div class="mt-3 flex flex-col gap-2 font-body text-body-md" id="brand-filter-list">
+                <label class="flex items-center justify-between gap-2 cursor-pointer">
+                  <span class="flex items-center gap-2"><input type="checkbox" value="Omega" class="filter-brand rounded-sm border-outline text-primary focus:ring-primary"> Omega</span>
+                  <span class="text-on-surface-variant tabular-nums">(2)</span>
+                </label>
+                <label class="flex items-center justify-between gap-2 cursor-pointer">
+                  <span class="flex items-center gap-2"><input type="checkbox" value="TAG Heuer" class="filter-brand rounded-sm border-outline text-primary focus:ring-primary"> TAG Heuer</span>
+                  <span class="text-on-surface-variant tabular-nums">(1)</span>
+                </label>
+                <label class="flex items-center justify-between gap-2 cursor-pointer">
+                  <span class="flex items-center gap-2"><input type="checkbox" value="Longines" class="filter-brand rounded-sm border-outline text-primary focus:ring-primary"> Longines</span>
+                  <span class="text-on-surface-variant tabular-nums">(1)</span>
+                </label>
+                <label class="flex items-center justify-between gap-2 cursor-pointer">
+                  <span class="flex items-center gap-2"><input type="checkbox" value="Montblanc" class="filter-brand rounded-sm border-outline text-primary focus:ring-primary"> Montblanc</span>
+                  <span class="text-on-surface-variant tabular-nums">(1)</span>
+                </label>
+                <label class="flex items-center justify-between gap-2 cursor-pointer">
+                  <span class="flex items-center gap-2"><input type="checkbox" value="Cartier" class="filter-brand rounded-sm border-outline text-primary focus:ring-primary"> Cartier</span>
+                  <span class="text-on-surface-variant tabular-nums">(1)</span>
+                </label>
+                <label class="flex items-center justify-between gap-2 cursor-pointer">
+                  <span class="flex items-center gap-2"><input type="checkbox" value="Tissot" class="filter-brand rounded-sm border-outline text-primary focus:ring-primary"> Tissot</span>
+                  <span class="text-on-surface-variant tabular-nums">(1)</span>
+                </label>
+                <label class="flex items-center justify-between gap-2 cursor-pointer">
+                  <span class="flex items-center gap-2"><input type="checkbox" value="Titan" class="filter-brand rounded-sm border-outline text-primary focus:ring-primary"> Titan</span>
+                  <span class="text-on-surface-variant tabular-nums">(2)</span>
+                </label>
+                <label class="flex items-center justify-between gap-2 cursor-pointer">
+                  <span class="flex items-center gap-2"><input type="checkbox" value="WatchVerse" class="filter-brand rounded-sm border-outline text-primary focus:ring-primary"> WatchVerse</span>
+                  <span class="text-on-surface-variant tabular-nums">(5)</span>
+                </label>
+              </div>
+            </details>
+
+            <!-- Price Filter Group -->
+            <details open class="border-b border-outline-variant pb-3">
+              <summary class="flex items-center justify-between cursor-pointer font-title text-title-md text-primary list-none">
+                <span>Price</span>
+                <span class="material-symbols-outlined text-title-md text-on-surface-variant">expand_less</span>
+              </summary>
+              <div class="mt-3 flex flex-col gap-2 font-body text-body-md">
+                <label class="flex items-center justify-between gap-2 cursor-pointer">
+                  <span class="flex items-center gap-2"><input type="checkbox" value="0-25000" class="filter-price rounded-sm border-outline text-primary focus:ring-primary"> Under ₹25,000</span>
+                  <span class="text-on-surface-variant tabular-nums">(4)</span>
+                </label>
+                <label class="flex items-center justify-between gap-2 cursor-pointer">
+                  <span class="flex items-center gap-2"><input type="checkbox" value="25000-50000" class="filter-price rounded-sm border-outline text-primary focus:ring-primary"> ₹25,000 – ₹50,000</span>
+                  <span class="text-on-surface-variant tabular-nums">(3)</span>
+                </label>
+                <label class="flex items-center justify-between gap-2 cursor-pointer">
+                  <span class="flex items-center gap-2"><input type="checkbox" value="50000-150000" class="filter-price rounded-sm border-outline text-primary focus:ring-primary"> ₹50,000 – ₹1,50,000</span>
+                  <span class="text-on-surface-variant tabular-nums">(3)</span>
+                </label>
+                <label class="flex items-center justify-between gap-2 cursor-pointer">
+                  <span class="flex items-center gap-2"><input type="checkbox" value="150000-999999" class="filter-price rounded-sm border-outline text-primary focus:ring-primary"> Above ₹1,50,000</span>
+                  <span class="text-on-surface-variant tabular-nums">(4)</span>
+                </label>
+                <div class="pt-2">
+                  <input id="max-price-slider" type="range" min="5000" max="400000" step="5000" value="400000" class="w-full accent-primary cursor-pointer">
+                  <div class="flex items-center justify-between font-mono text-mono-sm text-on-surface-variant mt-1 tabular-nums">
+                    <span>₹4,000</span>
+                    <span id="slider-max-label">Up to ₹4,00,000</span>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <!-- Occasion Filter Group -->
+            <details open class="border-b border-outline-variant pb-3">
+              <summary class="flex items-center justify-between cursor-pointer font-title text-title-md text-primary list-none">
+                <span>Occasion</span>
+                <span class="material-symbols-outlined text-title-md text-on-surface-variant">expand_less</span>
+              </summary>
+              <div class="mt-3 flex flex-col gap-2 font-body text-body-md">
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" value="Formal" class="filter-occasion rounded-sm border-outline text-primary focus:ring-primary"> Formal</label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" value="Casual" class="filter-occasion rounded-sm border-outline text-primary focus:ring-primary"> Casual</label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" value="Sports" class="filter-occasion rounded-sm border-outline text-primary focus:ring-primary"> Sports</label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" value="Wedding" class="filter-occasion rounded-sm border-outline text-primary focus:ring-primary"> Wedding</label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" value="Everyday" class="filter-occasion rounded-sm border-outline text-primary focus:ring-primary"> Everyday</label>
+              </div>
+            </details>
+
+            <!-- Gender Filter Group -->
+            <details open class="pb-1">
+              <summary class="flex items-center justify-between cursor-pointer font-title text-title-md text-primary list-none">
+                <span>Gender</span>
+                <span class="material-symbols-outlined text-title-md text-on-surface-variant">expand_less</span>
+              </summary>
+              <div class="mt-3 flex flex-col gap-2 font-body text-body-md">
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" value="Men" class="filter-gender rounded-sm border-outline text-primary focus:ring-primary"> Men</label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" value="Women" class="filter-gender rounded-sm border-outline text-primary focus:ring-primary"> Women</label>
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" value="Unisex" class="filter-gender rounded-sm border-outline text-primary focus:ring-primary"> Unisex</label>
+              </div>
+            </details>
+          </div>
+
+          <!-- Concierge Card (from Reference Image, triggers AI Assistant) -->
+          <div class="bg-dark-banner text-on-dark-banner border border-accent-gold rounded-md p-gutter-md flex flex-col gap-3">
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-headline-lg text-accent-gold shrink-0" aria-hidden="true">watch</span>
+              <div>
+                <p class="font-title text-title-md text-on-dark-banner">Not sure?</p>
+                <p class="font-body text-body-md text-outline">Ask WatchVerse AI to compare or filter watches for you.</p>
+              </div>
+            </div>
+            <button type="button" id="sidebar-open-ai-btn" class="w-full py-2 rounded-sm border border-accent-gold text-accent-gold-light font-label text-label-lg hover:bg-accent-gold hover:text-primary transition-colors duration-state-change">
+              Talk to WatchVerse AI
+            </button>
+          </div>
+        </aside>
+
+        <!-- Right Catalog Column -->
+        <section class="lg:col-span-9 flex flex-col gap-gutter-md">
+          <!-- Title, Count, Active Chips, Sort & View Toggle -->
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+              <div>
+                <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-primary" data-design-text-token="display-lg">Watches</h1>
+                <p id="results-summary" class="font-body text-body-md text-on-surface-variant tabular-nums mt-0.5">Showing 1–12 of 14 watches</p>
+              </div>
+
+              <div class="flex items-center gap-gutter-sm">
+                <label for="sort-select" class="font-body text-body-md text-on-surface-variant">Sort by:</label>
+                <select id="sort-select" class="rounded-sm border border-outline bg-surface-card px-3 py-2 font-label text-label-lg text-primary focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="featured">Featured</option>
+                  <option value="popularity">Popularity</option>
+                  <option value="rating">Review &amp; Rating</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="discount">Highest Discount</option>
+                </select>
+                <div class="hidden sm:flex items-center border border-outline rounded-sm overflow-hidden bg-surface-card">
+                  <button type="button" id="view-grid-btn" aria-label="Grid view" class="p-2 bg-primary text-on-primary">
+                    <span class="material-symbols-outlined text-title-md">grid_view</span>
+                  </button>
+                  <button type="button" id="view-list-btn" aria-label="List view" class="p-2 text-on-surface-variant hover:text-primary">
+                    <span class="material-symbols-outlined text-title-md">view_list</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Active Filter Chips Row -->
+            <div id="active-chips-row" class="flex flex-wrap items-center gap-2 pt-1" hidden></div>
+          </div>
+
+          <!-- Product Grid (14 Watches) -->
+          <div id="collection-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch"></div>
+
+          <!-- Empty State -->
+          <div id="empty-state" class="bg-surface-card border border-outline-variant rounded-md p-12 text-center" hidden>
+            <span class="material-symbols-outlined text-display-lg text-on-surface-variant mb-2" aria-hidden="true">watch_off</span>
+            <h3 class="font-headline text-headline-md text-primary">No watches match your selected filters</h3>
+            <p class="font-body text-body-md text-on-surface-variant mt-1 mb-4">Clear one or more filters, or ask WatchVerse AI to find a timepiece for your budget.</p>
+            <button type="button" id="empty-clear-btn" class="px-gutter-lg py-2.5 rounded-sm bg-primary text-on-primary font-label text-label-lg">Reset All Filters</button>
+          </div>
+
+          <!-- Pagination & Load More Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-4 border-t border-outline-variant">
+            <div class="flex items-center gap-1.5" id="pagination-controls">
+              <button type="button" data-page="1" class="page-btn w-9 h-9 rounded-full bg-primary text-on-primary font-label text-label-lg tabular-nums">1</button>
+              <button type="button" data-page="2" class="page-btn w-9 h-9 rounded-full border border-outline-variant bg-surface-card text-on-surface hover:border-primary font-label text-label-lg tabular-nums">2</button>
+              <button type="button" id="next-page-btn" aria-label="Next page" class="w-9 h-9 rounded-full border border-outline-variant bg-surface-card text-on-surface hover:border-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md">chevron_right</span>
+              </button>
+            </div>
+            <button type="button" id="load-more-btn" class="inline-flex items-center gap-2 px-gutter-lg py-2.5 rounded-sm border border-outline bg-surface-card text-primary font-label text-label-lg hover:border-primary transition-colors duration-state-change">
+              <span>Show All 14 Watches</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Bottom Trust Bar (matching Reference Image) -->
+    <section aria-label="WatchVerse Assurances" class="bg-surface-container border-t border-outline-variant py-6 px-gutter-md lg:px-page-margin">
+      <div class="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-headline-lg text-secondary" aria-hidden="true">verified_user</span>
+          <div>
+            <p class="font-title text-title-md text-primary">100% Authentic</p>
+            <p class="font-body text-body-md text-on-surface-variant">Certified &amp; verified</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-headline-lg text-secondary" aria-hidden="true">local_shipping</span>
+          <div>
+            <p class="font-title text-title-md text-primary">Free Insured Shipping</p>
+            <p class="font-body text-body-md text-on-surface-variant">On orders over ₹25,000</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-headline-lg text-secondary" aria-hidden="true">autorenew</span>
+          <div>
+            <p class="font-title text-title-md text-primary">7-Day Easy Returns</p>
+            <p class="font-body text-body-md text-on-surface-variant">No questions asked</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-headline-lg text-secondary" aria-hidden="true">support_agent</span>
+          <div>
+            <p class="font-title text-title-md text-primary">Expert Support</p>
+            <p class="font-body text-body-md text-on-surface-variant">Dedicated watch specialists</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Floating WatchVerse AI Button (when minimized) -->
+    <button type="button" id="ai-fab" class="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2.5 px-5 py-3 rounded-full bg-dark-banner text-on-dark-banner border border-accent-gold shadow-xl hover:bg-primary transition-colors duration-state-change" hidden>
+      <span class="w-2.5 h-2.5 rounded-full bg-success" aria-hidden="true"></span>
+      <span class="material-symbols-outlined text-title-md text-accent-gold" aria-hidden="true">auto_awesome</span>
+      <span class="font-label text-label-lg">WatchVerse AI</span>
+    </button>
+
+    <!-- Bottom-Right Integrated WatchVerse AI Bot (Add to Cart, Remove from Cart, Filter, Compare) -->
+    <aside id="ai-drawer" aria-label="WatchVerse AI Assistant" class="fixed bottom-4 right-4 z-40 w-[380px] sm:w-[420px] max-w-[calc(100vw-2rem)] bg-surface border border-accent-gold rounded-lg shadow-2xl flex flex-col overflow-hidden">
+      <div class="bg-dark-banner text-on-dark-banner px-gutter-md py-3 flex items-center justify-between gap-2 border-b border-accent-gold">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">auto_awesome</span>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-title text-title-md text-on-dark-banner">WatchVerse AI</span>
+              <span class="px-2 py-0.5 rounded-full bg-accent-gold text-primary font-label text-label-sm">Cart &amp; Filter</span>
+            </div>
+            <div class="flex items-center gap-1.5 font-body text-body-md text-outline">
+              <span class="w-2 h-2 rounded-full bg-success inline-block" aria-hidden="true"></span>
+              <span>Can add, remove &amp; filter • Online</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1">
+          <button type="button" id="ai-minimize-btn" title="Minimize assistant" aria-label="Minimize assistant" class="w-8 h-8 rounded-full hover:bg-primary flex items-center justify-center text-on-dark-banner">
+            <span class="material-symbols-outlined text-title-md">remove</span>
+          </button>
+          <button type="button" id="ai-close-btn" title="Close assistant" aria-label="Close assistant" class="w-8 h-8 rounded-full hover:bg-primary flex items-center justify-center text-on-dark-banner">
+            <span class="material-symbols-outlined text-title-md">close</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="ai-messages" class="p-gutter-md flex flex-col gap-3 max-h-72 overflow-y-auto bg-surface-container-low">
+        <div class="self-start w-full bg-surface-card border border-outline-variant rounded-md p-3 font-body text-body-md text-on-surface">
+          <p class="mb-2">Welcome to WatchVerse Collections! I can <strong>add or remove watches from your bag</strong>, filter by brand/price, or suggest top picks:</p>
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2 p-2 rounded-sm bg-surface-container-low border border-outline-variant">
+              <div class="flex items-center gap-2">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAYKFmCJuTHEOCw7hwXfreHKTC3ZePvfvWIi1-njAeetbS7IqvwA-5Ub6dy4_kQ0uVCCu0APVmaglaW79QUM-OwGn5eo63FOOfJB1SPFm0dYXJKt0UbJlXZRnl7Br7gsXeUbeW9jJgbnzEu2eJsz-4TlFXN4tw8x02pWazQau0LSGpjmOAPoBeKAFEeGF040Y5mPFbqnvuSkBwcYIxnVzgCsu_Wt3ZODSWcr5_UNt42Q87xGwk-WeKeg_ORWd1Gyzw" alt="Seamaster Diver 300M" class="w-10 h-10 rounded-sm object-cover shrink-0" data-stitch-original-src="b2196dbe5acbcfeb===../../images/watch_omega_seamaster.jpg">
+                <div>
+                  <p class="font-title text-body-md font-semibold text-primary">Omega Seamaster 300M</p>
+                  <p class="font-body text-label-sm text-on-surface-variant tabular-nums">₹3,15,200</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-ai-add="omega-seamaster" class="px-2.5 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm">+ Add</button>
+                <button type="button" data-ai-rem="omega-seamaster" class="px-2 py-1 rounded-full border border-outline text-on-surface font-label text-label-sm hover:border-error hover:text-error">Remove</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 p-2 rounded-sm bg-surface-container-low border border-outline-variant">
+              <div class="flex items-center gap-2">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB9gQZFrnFZhN4xsoyKXrs3DKn03BXUWY_3l_sATbS0z54KQvVSkIik1PWMcYLJKpWr80VwRuSL0Zn763mqnJwtJKmIIWI9h69E2zXJeOSxHbaD3FYF5nlSbFQ-pdBTfnUSSzY7fduXiws1wByRd318Tc_P0PidHtcO1TvF0RmZEt1wgW-_COhCk83fVQEvRQ0Yruhwgsj6p0FUn6co3rGUc4LNMBd8P3AGI2QAbN5Xgzi9oyS6Frss2CxQwg" alt="Carrera Chronograph" class="w-10 h-10 rounded-sm object-cover shrink-0" data-stitch-original-src="3b6e4f89370b6d15===../../images/watch_tag_carrera.jpg">
+                <div>
+                  <p class="font-title text-body-md font-semibold text-primary">TAG Heuer Carrera</p>
+                  <p class="font-body text-label-sm text-on-surface-variant tabular-nums">₹2,89,000</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-ai-add="tag-carrera" class="px-2.5 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm">+ Add</button>
+                <button type="button" data-ai-rem="tag-carrera" class="px-2 py-1 rounded-full border border-outline text-on-surface font-label text-label-sm hover:border-error hover:text-error">Remove</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Action Chips -->
+      <div class="px-gutter-md py-2 bg-surface border-t border-outline-variant flex flex-wrap gap-1.5">
+        <button type="button" data-ai-chip="Filter Omega &amp; TAG Heuer" class="px-2.5 py-1 rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface hover:border-primary">Filter Omega</button>
+        <button type="button" data-ai-chip="Show watches under ₹30,000" class="px-2.5 py-1 rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface hover:border-primary">Under ₹30,000</button>
+        <button type="button" data-ai-chip="Clear cart" class="px-2.5 py-1 rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface hover:border-error">Clear bag</button>
+      </div>
+
+      <form id="ai-chat-form" class="p-gutter-md pt-2 bg-surface flex items-center gap-2">
+        <input id="ai-chat-input" type="text" placeholder="Try: add Cartier, remove Omega, or under 50000..." class="flex-1 min-w-0 rounded-full border border-outline bg-surface-card px-4 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+        <button type="submit" aria-label="Send message to WatchVerse AI" class="w-9 h-9 rounded-full bg-accent-gold text-primary flex items-center justify-center hover:bg-accent-gold-light transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-md">arrow_upward</span>
+        </button>
+      </form>
+    </aside>
+
+    <!-- Slide-over Bag Drawer -->
+    <div id="cart-drawer-backdrop" class="fixed inset-0 z-50 bg-primary/50 flex justify-end" hidden>
+      <div class="w-full max-w-md bg-surface h-full flex flex-col justify-between shadow-2xl border-l border-outline-variant">
+        <div class="p-gutter-lg border-b border-outline-variant flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-primary">Your Shopping Bag</h2>
+          <button type="button" id="close-cart-btn" aria-label="Close bag" class="w-9 h-9 rounded-full hover:bg-surface-container flex items-center justify-center">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <div id="cart-items-list" class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md"></div>
+        <div class="p-gutter-lg border-t border-outline-variant bg-surface-container-low flex flex-col gap-gutter-md">
+          <div class="flex gap-2">
+            <input id="cart-coupon-input" type="text" placeholder="Promo code (TIMELESS10)" class="flex-1 min-w-0 rounded-sm border border-outline bg-surface-card px-3 py-2 font-mono text-mono-sm text-on-surface">
+            <button type="button" id="apply-coupon-btn" class="px-4 py-2 rounded-sm border border-primary text-primary font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors duration-state-change">Apply</button>
+          </div>
+          <div class="flex items-center justify-between font-title text-title-md text-primary">
+            <span>Subtotal</span>
+            <span id="cart-subtotal" class="tabular-nums">₹0</span>
+          </div>
+          <a href="../watchverse-checkout/WatchVerseCheckout.html" id="checkout-btn" class="w-full py-3 rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-on-surface-variant transition-colors duration-state-change text-center block">Proceed to Insured Checkout</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide-over Wishlist Drawer -->
+    <div id="wishlist-drawer-backdrop" class="fixed inset-0 z-50 bg-primary/50 flex justify-end" hidden>
+      <div class="w-full max-w-md bg-surface h-full flex flex-col justify-between shadow-2xl border-l border-outline-variant">
+        <div class="p-gutter-lg border-b border-outline-variant flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-primary">Your Wishlist</h2>
+          <button type="button" id="close-wishlist-btn" aria-label="Close wishlist" class="w-9 h-9 rounded-full hover:bg-surface-container flex items-center justify-center">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <div id="wishlist-items-list" class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md"></div>
+      </div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div id="quickview-backdrop" class="fixed inset-0 z-50 bg-primary/50 flex items-center justify-center p-gutter-md" hidden>
+      <div class="bg-surface border border-outline-variant rounded-lg max-w-2xl w-full overflow-hidden shadow-2xl grid grid-cols-1 sm:grid-cols-2">
+        <div class="bg-surface-card p-gutter-lg flex items-center justify-center">
+          <img id="qv-img" src="https://lh3.googleusercontent.com/aida/ALJJyrAYKFmCJuTHEOCw7hwXfreHKTC3ZePvfvWIi1-njAeetbS7IqvwA-5Ub6dy4_kQ0uVCCu0APVmaglaW79QUM-OwGn5eo63FOOfJB1SPFm0dYXJKt0UbJlXZRnl7Br7gsXeUbeW9jJgbnzEu2eJsz-4TlFXN4tw8x02pWazQau0LSGpjmOAPoBeKAFEeGF040Y5mPFbqnvuSkBwcYIxnVzgCsu_Wt3ZODSWcr5_UNt42Q87xGwk-WeKeg_ORWd1Gyzw" alt class="w-full max-h-72 object-contain rounded-sm" data-stitch-original-src="b2196dbe5acbcfeb===../../images/watch_omega_seamaster.jpg">
+        </div>
+        <div class="p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span id="qv-brand" class="font-label text-label-sm text-secondary uppercase tracking-wider">OMEGA</span>
+              <button type="button" id="close-qv-btn" aria-label="Close quick view" class="w-8 h-8 rounded-full hover:bg-surface-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md">close</span>
+              </button>
+            </div>
+            <h3 id="qv-title" class="font-headline text-headline-md text-primary mt-2"></h3>
+            <p id="qv-specs" class="font-body text-body-md text-on-surface-variant mt-1"></p>
+            <div class="flex items-baseline gap-2 mt-3">
+              <span id="qv-price" class="font-title text-headline-md text-primary tabular-nums"></span>
+              <span id="qv-mrp" class="font-body text-body-md text-on-surface-variant line-through tabular-nums"></span>
+              <span id="qv-discount" class="font-label text-label-sm text-success"></span>
+            </div>
+            <p id="qv-desc" class="font-body text-body-md text-on-surface mt-3"></p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="qv-add-cart-btn" class="flex-1 py-2.5 px-4 rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-on-surface-variant transition-colors duration-state-change">Add to Cart</button>
+            <a id="qv-pdp-link" href="../watchverse-product/WatchVerseProduct.html" class="inline-flex items-center justify-center gap-1 py-2.5 px-4 rounded-sm border border-secondary text-secondary font-label text-label-lg hover:bg-secondary-container transition-colors duration-state-change">
+              <span>Full Details</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+            <button type="button" id="qv-wishlist-btn" aria-label="Add to wishlist" class="w-11 h-11 rounded-sm border border-outline flex items-center justify-center hover:bg-surface-container">
+              <span class="material-symbols-outlined">favorite</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Account Modal -->
+    <div id="account-modal-backdrop" class="fixed inset-0 z-50 bg-primary/50 flex items-center justify-center p-gutter-md" hidden>
+      <div class="bg-surface border border-outline-variant rounded-lg max-w-md w-full p-gutter-lg shadow-2xl">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-headline text-headline-md text-primary">WatchVerse Account</h3>
+          <button type="button" id="close-account-btn" aria-label="Close account modal" class="w-8 h-8 rounded-full hover:bg-surface-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md">close</span>
+          </button>
+        </div>
+        <form id="account-form" class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-lg text-on-surface">Full Name</span>
+            <input id="account-name-input" type="text" required placeholder="Aarav Sen" class="rounded-sm border border-outline bg-surface-card px-3 py-2 font-body text-body-md text-on-surface">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-lg text-on-surface">Email or Mobile</span>
+            <input id="account-email-input" type="text" required placeholder="aarav@example.in" class="rounded-sm border border-outline bg-surface-card px-3 py-2 font-body text-body-md text-on-surface">
+          </label>
+          <button type="submit" class="w-full py-2.5 rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-on-surface-variant transition-colors duration-state-change">Sign In &amp; Unlock TIMELESS10</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-banner" role="status" class="fixed bottom-6 left-6 z-50 px-gutter-lg py-3 rounded-sm bg-dark-banner text-on-dark-banner border border-accent-gold shadow-xl font-label text-label-lg flex items-center gap-2" hidden>
+      <span class="material-symbols-outlined text-title-md text-accent-gold" aria-hidden="true">check_circle</span>
+      <span id="toast-text">Updated bag</span>
+    </div>
+
+  </div>
+
+  <!--INLINE_SCRIPT_REMOVED-->
+
+
+</body></html>

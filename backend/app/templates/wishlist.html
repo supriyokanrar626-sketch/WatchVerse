@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+{% block title %}My Wishlist — WatchVerse{% endblock %}
+{% block content %}
+  <div class="min-h-[1024px] flex flex-col pb-24">
+
+    <!-- Clean Top Header (matching Cart & Checkout) -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-3.5 flex flex-wrap items-center justify-between gap-gutter-md">
+        <!-- Brand Mark -->
+        <a href="/" class="flex items-center gap-2.5 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="shrink-0">
+            <rect width="36" height="36" rx="8" fill="#181614"></rect>
+            <path d="M9 11L13.5 24L18 14L22.5 24L27 11" stroke="#C59B4A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="18" cy="8.5" r="1.5" fill="#EDC06B"></circle>
+          </svg>
+          <span class="font-headline text-headline-md tracking-wide text-primary leading-none" data-design-text-token="headline-md">WatchVerse</span>
+        </a>
+
+        <!-- Center Pill Nav (Home | Watches | Wishlist | Cart) -->
+        <nav aria-label="Primary navigation" class="flex items-center gap-1 p-1 rounded-full bg-surface-card border border-outline-variant">
+          <a href="/" class="px-4 py-1.5 rounded-full font-label text-label-lg text-on-surface hover:text-primary transition-colors">Home</a>
+          <a href="/watches" class="px-4 py-1.5 rounded-full font-label text-label-lg text-on-surface hover:text-primary transition-colors">Watches</a>
+          <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-lg">
+            <span>Wishlist</span>
+            <span id="nav-wish-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">2</span>
+          </span>
+          <a href="/checkout" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full font-label text-label-lg text-on-surface hover:text-primary transition-colors">
+            <span>Cart</span>
+            <span id="nav-cart-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">2</span>
+          </a>
+        </nav>
+
+        <!-- Right User Pill & Bag Icon -->
+        <div class="flex items-center gap-gutter-sm">
+          <div class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-card border border-outline-variant">
+            <span id="profile-avatar" class="w-6 h-6 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm flex items-center justify-center">A</span>
+            <span id="profile-name" class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Account</span>
+          </div>
+          <a href="/checkout" class="relative w-10 h-10 rounded-full bg-surface-card border border-outline-variant flex items-center justify-center hover:border-primary transition-colors" aria-label="View cart">
+            <span class="material-symbols-outlined text-title-md text-primary">shopping_cart</span>
+            <span id="header-cart-badge" class="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-primary text-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">2</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-xl">
+      <section id="wishlist-view" aria-label="My Wishlist" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left Profile & Luxury Promo Sidebar (3 cols) -->
+        <aside class="lg:col-span-3 flex flex-col gap-gutter-md">
+          <div class="bg-surface-card border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col items-center text-center gap-2 pb-gutter-md border-b border-outline-variant">
+              <div class="relative">
+                <div id="profile-avatar-lg" class="w-16 h-16 rounded-full bg-dark-banner text-accent-gold-light font-headline text-headline-lg flex items-center justify-center border-2 border-accent-gold">WV</div>
+                <span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-success border-2 border-surface-card"></span>
+              </div>
+              <div>
+                <p id="profile-fullname" class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Guest Collector</p>
+                <p id="profile-email" class="font-body text-body-md text-on-surface-variant">Sign in to sync your profile</p>
+              </div>
+            </div>
+
+            <nav aria-label="Account menu" class="flex flex-col gap-1">
+              <button type="button" id="menu-orders-btn" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-sm text-on-surface-variant hover:bg-surface-container font-label text-label-lg text-left transition-colors">
+                <span class="material-symbols-outlined text-title-md">shopping_bag</span>
+                <span>My Orders</span>
+              </button>
+              <button type="button" id="menu-wish-btn" class="w-full flex items-center justify-between px-3 py-2.5 rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-lg text-left">
+                <span class="inline-flex items-center gap-2.5">
+                  <span class="material-symbols-outlined text-title-md">favorite</span>
+                  <span>My Wishlist</span>
+                </span>
+                <span id="sidebar-wish-badge" class="min-w-5 h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">2</span>
+              </button>
+              <a href="/checkout" class="w-full flex items-center justify-between px-3 py-2.5 rounded-sm text-on-surface-variant hover:bg-surface-container font-label text-label-lg transition-colors">
+                <span class="inline-flex items-center gap-2.5">
+                  <span class="material-symbols-outlined text-title-md">shopping_cart</span>
+                  <span>My Cart</span>
+                </span>
+                <span id="sidebar-cart-badge" class="min-w-5 h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">2</span>
+              </a>
+              <button type="button" id="menu-settings-btn" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-sm text-on-surface-variant hover:bg-surface-container font-label text-label-lg text-left transition-colors">
+                <span class="material-symbols-outlined text-title-md">settings</span>
+                <span>Settings</span>
+              </button>
+              <a href="/" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-sm text-on-surface-variant hover:bg-surface-container font-label text-label-lg transition-colors">
+                <span class="material-symbols-outlined text-title-md">logout</span>
+                <span>Logout</span>
+              </a>
+            </nav>
+          </div>
+
+          <!-- Dark Luxury Collection Card -->
+          <div class="bg-dark-banner text-on-dark-banner rounded-lg p-gutter-lg border border-accent-gold/30 flex flex-col gap-3">
+            <span class="font-label text-label-sm tracking-widest uppercase text-accent-gold-light">LUXURY COLLECTION</span>
+            <h2 class="font-headline text-headline-md text-on-dark-banner" data-design-text-token="headline-md">Luxury on Your Wrist</h2>
+            <p class="font-body text-body-md text-on-dark-banner/75">Discover handpicked premium timepieces.</p>
+            <a href="/watches" class="self-start inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-accent-gold text-primary font-label text-label-sm hover:bg-accent-gold-light transition-colors">
+              <span>Shop Now</span>
+              <span class="material-symbols-outlined text-title-md">arrow_forward</span>
+            </a>
+          </div>
+        </aside>
+
+        <!-- Center Wishlist Items List (5 cols) -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <div>
+            <h1 class="font-display text-display-lg text-primary" data-design-text-token="display-lg">My Wishlist</h1>
+            <p class="font-body text-body-md text-on-surface-variant mt-0.5">Your curated luxury timepieces saved for later.</p>
+          </div>
+
+          <div id="wishlist-page-items" class="flex flex-col gap-gutter-md"></div>
+
+          <a href="/watches" class="self-start inline-flex items-center gap-1.5 font-label text-label-lg text-secondary hover:text-primary transition-colors pt-1">
+            <span class="material-symbols-outlined text-title-md">arrow_back</span>
+            <span>Continue Shopping</span>
+          </a>
+        </div>
+
+        <!-- Right Wishlist Summary Card (4 cols) -->
+        <aside aria-label="Wishlist Summary" class="lg:col-span-4 bg-surface-card border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md sticky top-24">
+          <div class="flex items-center gap-2 pb-3 border-b border-outline-variant">
+            <span class="material-symbols-outlined text-title-md text-secondary">favorite</span>
+            <h2 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Wishlist Summary</h2>
+          </div>
+
+          <dl class="flex flex-col gap-2.5 font-body text-body-md">
+            <div class="flex items-center justify-between">
+              <dt class="text-on-surface-variant">Saved Timepieces</dt>
+              <dd id="wish-sum-count" class="font-label text-label-lg text-primary tabular-nums">2 items</dd>
+            </div>
+            <div class="flex items-center justify-between">
+              <dt class="text-on-surface-variant">Insured Delivery</dt>
+              <dd class="font-label text-label-lg text-success">₹0 (Free)</dd>
+            </div>
+            <div class="flex items-center justify-between">
+              <dt class="text-on-surface-variant">Authenticity Guarantee</dt>
+              <dd class="font-label text-label-lg text-primary">24 Months</dd>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-outline-variant">
+              <div>
+                <dt class="font-headline text-headline-md text-primary">Estimated Value</dt>
+                <span class="font-label text-label-sm text-on-surface-variant">Inclusive of all taxes</span>
+              </div>
+              <dd id="wish-sum-total" class="font-headline text-display-lg text-secondary tabular-nums">₹59,998</dd>
+            </div>
+          </dl>
+
+          <a href="/checkout" id="move-all-cart-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">shopping_bag</span>
+            <span>Move All to Cart</span>
+            <span class="material-symbols-outlined text-title-md">arrow_forward</span>
+          </a>
+
+          <div class="flex items-center justify-center gap-3 font-label text-label-sm text-on-surface-variant pt-1">
+            <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-title-md text-secondary">verified_user</span>Certified Authentic</span>
+            <span aria-hidden="true">•</span>
+            <span>14-Day Returns</span>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark-banner text-on-dark-banner mt-section py-gutter-lg px-gutter-md lg:px-page-margin border-t border-outline-variant">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-2.5">
+          <span class="font-headline text-headline-md text-accent-gold-light">WATCHVERSE</span>
+          <span class="font-body text-body-md text-on-dark-banner/70">© 2026 WatchVerse Horology.</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-lg font-label text-label-sm">
+          <a href="/" class="hover:text-accent-gold-light transition-colors">Home</a>
+          <a href="/watches" class="hover:text-accent-gold-light transition-colors">All Watches</a>
+          <a href="/checkout" class="hover:text-accent-gold-light transition-colors">My Cart</a>
+        </div>
+      </div>
+    </footer>
+
+    {% include "partials/account_modal.html" %}
+    {% include "partials/ai_widget.html" %}
+    {% include "partials/toast.html" %}
+  </div>
+{% endblock %}
+{% block scripts %}
+<script src="/static/js/wishlist.js"></script>
+{% endblock %}
