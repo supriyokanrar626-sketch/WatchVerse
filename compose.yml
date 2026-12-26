@@ -1,0 +1,66 @@
+# WatchVerse — Docker Compose stack: FastAPI backend + Postgres.
+#
+#   docker compose up -d --build     # app on http://127.0.0.1:8000
+#   docker compose logs -f backend
+#   docker compose down              # add -v to also drop the Postgres volume
+#
+# The AI concierge talks to Ollama running on the host (default
+# qwen2.5-coder:1.5b at http://host.docker.internal:11434). If Ollama is not
+# running the app still works — AI replies fall back to deterministic templates.
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-watchverse}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-watchverse}
+      POSTGRES_DB: ${POSTGRES_DB:-watchverse}
+    volumes:
+      - watchverse-pgdata:/var/lib/postgresql/data
+    ports:
+      # Host port 5433 avoids clashing with a local Postgres on 5432.
+      - "${POSTGRES_PORT:-5433}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-watchverse} -d ${POSTGRES_DB:-watchverse}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: watchverse-backend:latest
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-watchverse}:${POSTGRES_PASSWORD:-watchverse}@db:5432/${POSTGRES_DB:-watchverse}
+      # Inside the container, "localhost" is the container itself — reach the
+      # host's Ollama through the extra_hosts gateway below.
+      OLLAMA_HOST: ${WV_DOCKER_OLLAMA_HOST:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5-coder:1.5b}
+      AI_ENABLED: ${AI_ENABLED:-true}
+      OLLAMA_TIMEOUT: ${OLLAMA_TIMEOUT:-18}
+      COUPON_CODES: ${COUPON_CODES:-VERSE10,TIMELESS10}
+      COUPON_PERCENT: ${COUPON_PERCENT:-10}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "${WV_PORT:-8000}:8000"
+    healthcheck:
+      test:
+        - "CMD"
+        - "python"
+        - "-c"
+        - "import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3).status == 200 else 1)"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
+
+volumes:
+  watchverse-pgdata:

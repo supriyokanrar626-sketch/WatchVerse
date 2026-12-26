@@ -1,0 +1,1321 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WatchVerse — Midnight Sovereign Automatic Chronograph</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f62c1e7e9b37b87b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#181614',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F2F0ED',
+        'on-primary-container': '#181614',
+        'secondary': '#7B5809',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEFD7',
+        'on-secondary-container': '#271900',
+        'accent-gold': '#C59B4A',
+        'accent-gold-light': '#EDC06B',
+        'surface': '#FAF8F5',
+        'surface-container-low': '#F6F3EC',
+        'surface-container': '#F2EFE7',
+        'surface-container-high': '#E9E4D9',
+        'surface-card': '#FFFFFF',
+        'on-surface': '#1B1C1A',
+        'on-surface-variant': '#5E5E5C',
+        'outline': '#C8C6C4',
+        'outline-variant': '#E4E2DF',
+        'dark-banner': '#141311',
+        'on-dark-banner': '#FAF8F5',
+        'success': '#1F7A4C',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4EC',
+        'on-success-container': '#11472B',
+        'warning': '#8C5A00',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+  <div class="min-h-[1024px] flex flex-col pb-24" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-dark-banner text-on-dark-banner py-2 px-gutter-md lg:px-page-margin">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-gutter-sm">
+        <div class="flex flex-wrap items-center justify-center gap-gutter-sm font-label text-label-sm">
+          <span>Complimentary Shipping on Orders Over ₹10,000</span>
+          <span class="text-accent-gold" aria-hidden="true">|</span>
+          <button type="button" id="copy-promo-btn" class="inline-flex items-center gap-1.5 hover:text-accent-gold-light transition-colors duration-state-change">
+            <span>Use code</span>
+            <span class="font-mono text-mono-sm px-1.5 py-0.5 rounded-sm bg-accent-gold text-primary font-semibold">TIMELESS10</span>
+            <span>for 10% off</span>
+          </button>
+        </div>
+        <div class="hidden sm:flex items-center gap-gutter-md font-label text-label-sm">
+          <a href="../watchverse-home/WatchVerseHome.html" class="hover:text-accent-gold-light transition-colors duration-state-change">Home</a>
+          <span class="text-accent-gold" aria-hidden="true">|</span>
+          <a href="../watchverse-collection/WatchVerseCollection.html" class="hover:text-accent-gold-light transition-colors duration-state-change">All Watches</a>
+          <span class="text-accent-gold" aria-hidden="true">|</span>
+          <span class="tabular-nums">INR ₹ | EN</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-3.5 flex flex-wrap items-center justify-between gap-gutter-md">
+        <!-- Brand Mark -->
+        <a href="../watchverse-home/WatchVerseHome.html" class="flex items-center gap-2.5 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="shrink-0">
+            <rect width="36" height="36" rx="8" fill="#181614"></rect>
+            <path d="M9 11L13.5 24L18 14L22.5 24L27 11" stroke="#C59B4A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="18" cy="8.5" r="1.5" fill="#EDC06B"></circle>
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-md tracking-wide text-primary leading-none" data-design-text-token="headline-md">WATCHVERSE</span>
+            <span class="font-label text-label-sm text-on-surface-variant tracking-widest uppercase mt-0.5" data-design-text-token="label-sm">Timeless Luxury</span>
+          </div>
+        </a>
+
+        <!-- Inline Navigation Links -->
+        <nav aria-label="Primary navigation" class="hidden xl:flex items-center gap-gutter-lg">
+          <a href="../watchverse-collection/WatchVerseCollection.html" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">New Arrivals</a>
+          <a href="../watchverse-collection/WatchVerseCollection.html" class="font-label text-label-lg text-primary border-b-2 border-primary pb-0.5">Men</a>
+          <a href="../watchverse-collection/WatchVerseCollection.html" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">Women</a>
+          <a href="../watchverse-collection/WatchVerseCollection.html" class="font-label text-label-lg text-on-surface hover:text-secondary transition-colors duration-state-change">Collections</a>
+          <a href="../watchverse-collection/WatchVerseCollection.html" class="font-label text-label-lg text-error hover:text-primary transition-colors duration-state-change">Sale</a>
+        </nav>
+
+        <!-- Search -->
+        <form id="search-form" class="flex-1 max-w-md order-3 lg:order-2 w-full lg:w-auto flex items-center rounded-full border border-outline-variant bg-surface-container-low overflow-hidden focus-within:border-primary">
+          <label class="relative flex items-center flex-1 min-w-0">
+            <span class="sr-only font-label text-label-lg" data-design-text-token="label-lg">Search watches</span>
+            <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
+            <input id="search-input" type="search" placeholder="Search for watches, brands, collections..." class="w-full min-w-0 border-0 bg-transparent pl-10 pr-4 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+          </label>
+        </form>
+
+        <!-- Right Utility Actions -->
+        <div class="flex items-center gap-gutter-sm lg:gap-gutter-md order-2 lg:order-3">
+          <button type="button" id="account-btn" class="inline-flex items-center gap-1.5 px-2 py-1.5 rounded-sm hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md">person</span>
+            <span class="hidden sm:inline font-label text-label-lg" id="account-label" data-design-text-token="label-lg">Account</span>
+          </button>
+
+          <a href="../watchverse-wishlist/WatchVerseWishlist.html" id="wishlist-btn" class="relative inline-flex items-center gap-1.5 px-2 py-1.5 rounded-sm hover:bg-surface-container transition-colors duration-state-change" aria-label="Open wishlist">
+            <span class="material-symbols-outlined text-headline-md">favorite</span>
+            <span class="hidden sm:inline font-label text-label-lg" data-design-text-token="label-lg">Wishlist</span>
+            <span id="wishlist-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">2</span>
+          </a>
+
+          <a href="../watchverse-checkout/WatchVerseCheckout.html" id="cart-btn" class="relative inline-flex items-center gap-1.5 px-2 py-1.5 rounded-sm hover:bg-surface-container transition-colors duration-state-change" aria-label="Open shopping bag">
+            <span class="material-symbols-outlined text-headline-md">shopping_bag</span>
+            <span class="hidden sm:inline font-label text-label-lg" data-design-text-token="label-lg">Bag</span>
+            <span id="cart-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">1</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main PDP Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-lg">
+
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 font-body text-body-md text-on-surface-variant mb-gutter-lg">
+        <a href="../watchverse-home/WatchVerseHome.html" class="hover:text-primary transition-colors duration-state-change">Home</a>
+        <span class="material-symbols-outlined text-label-lg" aria-hidden="true">chevron_right</span>
+        <a href="../watchverse-collection/WatchVerseCollection.html" class="hover:text-primary transition-colors duration-state-change">Watches</a>
+        <span class="material-symbols-outlined text-label-lg" aria-hidden="true">chevron_right</span>
+        <a href="../watchverse-collection/WatchVerseCollection.html" class="hover:text-primary transition-colors duration-state-change">Men</a>
+        <span class="material-symbols-outlined text-label-lg" aria-hidden="true">chevron_right</span>
+        <a href="../watchverse-collection/WatchVerseCollection.html" class="hover:text-primary transition-colors duration-state-change">Automatic</a>
+        <span class="material-symbols-outlined text-label-lg" aria-hidden="true">chevron_right</span>
+        <span id="breadcrumb-title" class="text-primary font-semibold">Sovereign Chronograph</span>
+      </nav>
+
+      <!-- 2-Column Product Hero -->
+      <section aria-label="Product overview" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left Column: Vertical Thumbnails + Main Image -->
+        <div class="lg:col-span-7 flex flex-col-reverse sm:flex-row gap-gutter-md">
+
+          <!-- Vertical Thumbnail Rail -->
+          <div class="flex sm:flex-col gap-gutter-sm shrink-0">
+            <div id="thumb-rail" class="flex sm:flex-col gap-gutter-sm overflow-x-auto sm:overflow-visible">
+              <button type="button" data-thumb-idx="0" class="thumb-btn w-16 h-16 sm:w-20 sm:h-20 rounded-md overflow-hidden border-2 border-accent-gold bg-dark-banner p-0.5 transition-all duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" aria-label="View main angle">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDkHdpFkItLsi3UJj--EOKnD8wEpPi7RR05_VDKyrRfNY_rH9Gjt3jEbIu9iFTixqWZ5Empq8R96PZQAkcsK1Z-3_z5BXn6FTGBeRft39CvYWXLOg-Ys5oqAIM_gtCofleWG8Ka9qm06ZG0nraFkSlHjFKywHu9n5ZxVMnKcaThGWUTDe3EMu4KgajtLwx-VZUHlrwasSVMuntGJZ6tq9-EFYO3bzY3eK-pY9Nye0Bsf7UPV8GYJj7F3B-5_a0" alt="Midnight Sovereign main view" class="w-full h-full object-cover rounded-sm" data-stitch-original-src="392a41f242750820===../../images/pdp_sovereign_main.jpg">
+              </button>
+              <button type="button" data-thumb-idx="1" class="thumb-btn w-16 h-16 sm:w-20 sm:h-20 rounded-md overflow-hidden border border-outline-variant bg-dark-banner p-0.5 hover:border-primary transition-all duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" aria-label="View dial macro">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDcAOAI6K9cHlXQ_ZQjvBN8oAy5fSuTjQEAzp4ZPSQ-fRgeXjE5dcLS-uSe-rUwIsGD6hk92zpMZLFBXcyQmPJXoN3SYYwftJqpte9T64ugKRMeUnr2fvXNVVL07ML85R5SaS30uDTlHOvewh44lJ_WdO31k2QBbHxh584qy7xYd696E6X7usHYw9yezkzBiqPaAzVTlIc1h0vyyFRRyNliMbXdre5U1ToSFkyU-mZSnV1FV9PTTClV31VNg9KzxDqOLwY" alt="Midnight Sovereign dial macro" class="w-full h-full object-cover rounded-sm" data-stitch-original-src="f376b59d999c8980===../../images/pdp_sovereign_dial_macro.jpg">
+              </button>
+              <button type="button" data-thumb-idx="2" class="thumb-btn w-16 h-16 sm:w-20 sm:h-20 rounded-md overflow-hidden border border-outline-variant bg-dark-banner p-0.5 hover:border-primary transition-all duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" aria-label="View side profile">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCtCG3Eqwq86A1GU7MrwMDadWld5pUgU807U1gkq5hUD7d_gbfXp_wmxsqcydP_9AWbLNHcBosISEgfMH6Ie0WZBsX02F7xi1valAKNRCdoAgsPvir7EsfSqAhLAH-4XxTjKQqc_j2YibO1HYWKdIn24xRWcblKo8K9EsfYS5bv9GCKokW9S5IXaaowHcTYUwfExk5wuE1B5zywvvEGkzgdvxXa7cv_dHzRbKcN2K6XT44XLqPQUwBQXJqq4Q" alt="Midnight Sovereign side profile" class="w-full h-full object-cover rounded-sm" data-stitch-original-src="4b16cba214ee6bba===../../images/pdp_sovereign_side.jpg">
+              </button>
+              <button type="button" data-thumb-idx="3" class="thumb-btn w-16 h-16 sm:w-20 sm:h-20 rounded-md overflow-hidden border border-outline-variant bg-dark-banner p-0.5 hover:border-primary transition-all duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" aria-label="View clasp detail">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDKfu1Fw4ForL4OPQz-DWqxin2izvgNQFdY9EDm2bxK-O59-orCYzyvkilBJ2ksaEYj8OVp00K5CVXonzOrhFHqQdoiPkvbyoZrq7M1WPSipO5gv48FYLIPXLz9eU_q_bg5bjz1U5IW9IIYJmy_n4OF4OttFBjyITFxroosrK6l3LFO7Ks1YQPhao4kthIwrz20cvfI--w5Kx1rmAqtn-SCAmnjiTxqsR3pj4WBG8Nn7817JDLstNnF0VnRNbk" alt="Midnight Sovereign clasp detail" class="w-full h-full object-cover rounded-sm" data-stitch-original-src="e3258321b916abd3===../../images/pdp_sovereign_clasp.jpg">
+              </button>
+            </div>
+
+            <!-- 360 View & Video Triggers -->
+            <div class="flex sm:flex-col gap-gutter-xs sm:mt-gutter-sm">
+              <button type="button" id="open-360-btn" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-md border border-outline-variant bg-surface-card hover:bg-surface-container font-label text-label-sm text-on-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md text-secondary">360</span>
+                <span>360° View</span>
+              </button>
+              <button type="button" id="open-video-btn" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-md border border-outline-variant bg-surface-card hover:bg-surface-container font-label text-label-sm text-on-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md text-secondary">play_circle</span>
+                <span>Video</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Main Gallery Stage -->
+          <div class="relative flex-1 rounded-lg overflow-hidden bg-dark-banner border border-outline-variant aspect-[4/3] sm:aspect-square lg:aspect-[5/4] group">
+            <img id="main-product-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDkHdpFkItLsi3UJj--EOKnD8wEpPi7RR05_VDKyrRfNY_rH9Gjt3jEbIu9iFTixqWZ5Empq8R96PZQAkcsK1Z-3_z5BXn6FTGBeRft39CvYWXLOg-Ys5oqAIM_gtCofleWG8Ka9qm06ZG0nraFkSlHjFKywHu9n5ZxVMnKcaThGWUTDe3EMu4KgajtLwx-VZUHlrwasSVMuntGJZ6tq9-EFYO3bzY3eK-pY9Nye0Bsf7UPV8GYJj7F3B-5_a0" alt="Midnight Sovereign Automatic Chronograph" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105" data-stitch-original-src="392a41f242750820===../../images/pdp_sovereign_main.jpg">
+
+            <!-- Bestseller Badge -->
+            <span id="product-badge" class="absolute top-4 left-4 px-3 py-1 rounded-sm bg-dark-banner/90 border border-accent-gold/50 text-accent-gold-light font-label text-label-sm tracking-widest uppercase">BESTSELLER</span>
+
+            <!-- Slide Dots -->
+            <div id="gallery-dots" class="absolute bottom-4 left-4 flex items-center gap-1.5">
+              <button type="button" data-dot-idx="0" class="gallery-dot w-2.5 h-2.5 rounded-full bg-accent-gold transition-all" aria-label="Image 1"></button>
+              <button type="button" data-dot-idx="1" class="gallery-dot w-2 h-2 rounded-full bg-on-dark-banner/50 hover:bg-on-dark-banner transition-all" aria-label="Image 2"></button>
+              <button type="button" data-dot-idx="2" class="gallery-dot w-2 h-2 rounded-full bg-on-dark-banner/50 hover:bg-on-dark-banner transition-all" aria-label="Image 3"></button>
+              <button type="button" data-dot-idx="3" class="gallery-dot w-2 h-2 rounded-full bg-on-dark-banner/50 hover:bg-on-dark-banner transition-all" aria-label="Image 4"></button>
+            </div>
+
+            <!-- Zoom & Wishlist Floating Buttons -->
+            <div class="absolute bottom-4 right-4 flex items-center gap-2">
+              <button type="button" id="zoom-img-btn" class="w-10 h-10 rounded-full bg-dark-banner/80 border border-on-dark-banner/25 text-on-dark-banner hover:bg-dark-banner flex items-center justify-center transition-colors duration-state-change" aria-label="Zoom product image">
+                <span class="material-symbols-outlined text-title-md">fullscreen</span>
+              </button>
+              <button type="button" id="hero-wishlist-btn" class="w-10 h-10 rounded-full bg-dark-banner/80 border border-on-dark-banner/25 text-on-dark-banner hover:bg-dark-banner flex items-center justify-center transition-colors duration-state-change" aria-label="Toggle wishlist">
+                <span id="hero-wishlist-icon" class="material-symbols-outlined text-title-md">favorite</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Product Buy Box -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <!-- Brand & Collection Eyebrow -->
+          <div class="flex items-center gap-2 font-label text-label-sm tracking-widest uppercase text-secondary">
+            <span id="product-brand">WATCHVERSE</span>
+            <span class="text-outline" aria-hidden="true">|</span>
+            <span id="product-collection">SOVEREIGN COLLECTION</span>
+          </div>
+
+          <!-- Title & Subtitle -->
+          <div>
+            <h1 id="product-title" class="font-display text-display-lg text-primary leading-tight" data-design-text-token="display-lg">Midnight Sovereign</h1>
+            <p id="product-subtitle" class="font-headline text-headline-md text-on-surface mt-0.5" data-design-text-token="headline-md">Automatic Chronograph</p>
+            <p id="product-quick-specs" class="font-body text-body-md text-on-surface-variant mt-1.5">41mm • Black Dial • Steel Bracelet</p>
+          </div>
+
+          <!-- Rating & Social Proof -->
+          <div class="flex flex-wrap items-center gap-gutter-sm pb-3 border-b border-outline-variant">
+            <div class="flex items-center gap-0.5 text-accent-gold" aria-label="4.8 out of 5 stars">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings:&#39;FILL&#39; 1">star</span>
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings:&#39;FILL&#39; 1">star</span>
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings:&#39;FILL&#39; 1">star</span>
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings:&#39;FILL&#39; 1">star</span>
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings:&#39;FILL&#39; 1">star_half</span>
+            </div>
+            <span id="product-rating" class="font-label text-label-lg text-primary tabular-nums">4.8</span>
+            <span class="text-outline" aria-hidden="true">|</span>
+            <button type="button" id="jump-reviews-btn" class="font-body text-body-md text-on-surface underline decoration-outline hover:text-secondary transition-colors">324 Reviews</button>
+            <span class="inline-flex items-center gap-1.5 font-body text-body-md text-on-surface-variant">
+              <span class="w-2 h-2 rounded-full bg-accent-gold inline-block"></span>
+              <span>2.1k+ bought in past month</span>
+            </span>
+          </div>
+
+          <!-- Price Block -->
+          <div>
+            <div class="flex flex-wrap items-baseline gap-gutter-sm">
+              <span id="product-price" class="font-headline text-display-lg text-primary tabular-nums">₹42,999</span>
+              <span id="product-mrp" class="font-body text-headline-md text-on-surface-variant line-through tabular-nums">₹64,999</span>
+              <span id="product-discount" class="px-2.5 py-1 rounded-sm bg-success-container text-on-success-container font-label text-label-sm font-semibold">34% OFF</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant mt-0.5">Inclusive of all taxes</p>
+          </div>
+
+          <!-- EMI Strip -->
+          <button type="button" id="emi-modal-btn" class="w-full flex items-center justify-between gap-gutter-sm px-3.5 py-2.5 rounded-md bg-surface-container border border-outline-variant hover:border-secondary transition-colors duration-state-change text-left">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="material-symbols-outlined text-title-md text-secondary shrink-0">credit_card</span>
+              <span class="font-body text-body-md text-on-surface truncate">
+                EMI starts at <strong class="font-semibold tabular-nums">₹3,583/month</strong> with <span class="text-secondary underline">No Cost EMI</span>
+              </span>
+            </div>
+            <span class="material-symbols-outlined text-title-md text-on-surface-variant shrink-0">chevron_right</span>
+          </button>
+
+          <!-- Pincode Delivery Checker -->
+          <div class="p-3.5 rounded-md bg-surface-card border border-outline-variant flex flex-col gap-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-title-md text-on-surface-variant">location_on</span>
+                <span class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Check Delivery</span>
+              </div>
+              <form id="pincode-form" class="flex items-center gap-1.5 flex-1 max-w-xs min-w-0">
+                <label for="pincode-input" class="sr-only font-label text-label-lg" data-design-text-token="label-lg">Enter 6-digit pincode</label>
+                <input id="pincode-input" type="text" maxlength="6" value="110001" placeholder="Enter pincode" class="w-full min-w-0 rounded-sm border border-outline bg-surface-container-low px-3 py-1.5 font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-0">
+                <button type="submit" class="px-3.5 py-1.5 rounded-sm bg-primary text-on-primary font-label text-label-sm hover:bg-secondary transition-colors duration-state-change shrink-0">Check</button>
+              </form>
+            </div>
+            <p id="pincode-result" class="flex items-center gap-1.5 font-body text-body-md text-success">
+              <span class="material-symbols-outlined text-title-md">check</span>
+              <span>Delivery by Tomorrow, Dec 26 • Free Express Shipping</span>
+            </p>
+          </div>
+
+          <!-- 4-Icon Guarantee Strip -->
+          <div class="grid grid-cols-4 gap-gutter-xs py-3 border-y border-outline-variant text-center">
+            <div class="flex flex-col items-center gap-1">
+              <span class="material-symbols-outlined text-headline-md text-secondary">verified_user</span>
+              <span class="font-label text-label-sm text-on-surface">5-Year Warranty</span>
+            </div>
+            <div class="flex flex-col items-center gap-1">
+              <span class="material-symbols-outlined text-headline-md text-secondary">diamond</span>
+              <span class="font-label text-label-sm text-on-surface">100% Authentic</span>
+            </div>
+            <div class="flex flex-col items-center gap-1">
+              <span class="material-symbols-outlined text-headline-md text-secondary">published_with_changes</span>
+              <span class="font-label text-label-sm text-on-surface">7-Day Easy Returns</span>
+            </div>
+            <div class="flex flex-col items-center gap-1">
+              <span class="material-symbols-outlined text-headline-md text-secondary">water_drop</span>
+              <span class="font-label text-label-sm text-on-surface">100m Water Resistant</span>
+            </div>
+          </div>
+
+          <!-- 4-Column Quick Spec Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-on-surface-variant">Case Size</span>
+              <span id="spec-case" class="font-label text-label-lg text-primary" data-design-text-token="label-lg">41mm</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-on-surface-variant">Movement</span>
+              <span id="spec-movement" class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Automatic</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-on-surface-variant">Dial</span>
+              <span id="spec-dial" class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Black Sunburst</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-on-surface-variant">Strap</span>
+              <span id="spec-strap" class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Steel Bracelet</span>
+            </div>
+          </div>
+
+          <!-- Qty Stepper + Wishlist + Share -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-1">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Qty</span>
+              <div class="inline-flex items-center rounded-sm border border-outline bg-surface-card">
+                <button type="button" id="qty-dec" class="w-9 h-9 flex items-center justify-center hover:bg-surface-container text-primary transition-colors" aria-label="Decrease quantity">
+                  <span class="material-symbols-outlined text-title-md">remove</span>
+                </button>
+                <span id="qty-val" class="w-10 text-center font-label text-label-lg tabular-nums">1</span>
+                <button type="button" id="qty-inc" class="w-9 h-9 flex items-center justify-center hover:bg-surface-container text-primary transition-colors" aria-label="Increase quantity">
+                  <span class="material-symbols-outlined text-title-md">add</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-md">
+              <button type="button" id="buybox-wishlist-btn" class="inline-flex items-center gap-1.5 font-label text-label-lg text-on-surface hover:text-secondary transition-colors">
+                <span id="buybox-wishlist-icon" class="material-symbols-outlined text-title-md">favorite_border</span>
+                <span id="buybox-wishlist-text">Add to Wishlist</span>
+              </button>
+              <button type="button" id="share-btn" class="inline-flex items-center gap-1.5 font-label text-label-lg text-on-surface hover:text-secondary transition-colors">
+                <span class="material-symbols-outlined text-title-md">share</span>
+                <span>Share</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Primary Action Buttons -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <button type="button" id="add-to-cart-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">
+              <span>Add to Cart</span>
+              <span class="material-symbols-outlined text-title-md">shopping_bag</span>
+            </button>
+            <a href="../watchverse-checkout/WatchVerseCheckout.html" id="buy-now-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-sm border border-primary bg-surface text-primary font-label text-label-lg hover:bg-surface-container-high transition-colors duration-state-change">
+              <span>Buy Now</span>
+              <span class="material-symbols-outlined text-title-md">bolt</span>
+            </a>
+          </div>
+
+          <!-- Trust Footer -->
+          <div class="flex flex-wrap items-center gap-gutter-md font-body text-body-md text-on-surface-variant">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant">lock</span>
+              <span>Secure Payments</span>
+            </span>
+            <span aria-hidden="true">•</span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant">local_shipping</span>
+              <span>Ships in 24 Hours from Mumbai</span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Highlights + Tabbed Info Bar -->
+      <section aria-label="Product specifications and reviews" id="details-section" class="mt-section border-t border-outline-variant pt-gutter-lg">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant">
+          <!-- 3 Craft Highlights -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-headline-md text-secondary">watch</span>
+              <div class="flex flex-col">
+                <span class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Swiss Automatic Movement</span>
+                <span class="font-body text-body-md text-on-surface-variant">28,800 vibrations/hour</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-headline-md text-secondary">shield</span>
+              <div class="flex flex-col">
+                <span class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Sapphire Crystal</span>
+                <span class="font-body text-body-md text-on-surface-variant">Scratch-resistant AR coated</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-headline-md text-secondary">featured_seasonal_and_gifts</span>
+              <div class="flex flex-col">
+                <span class="font-label text-label-lg text-primary" data-design-text-token="label-lg">Signature Gift Box &amp;</span>
+                <span class="font-body text-body-md text-on-surface-variant">Certificate Included</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Tab Triggers -->
+          <div role="tablist" aria-label="Product detail tabs" class="flex flex-wrap items-center gap-gutter-lg">
+            <button type="button" role="tab" aria-selected="true" data-tab="description" class="pdp-tab pb-2 border-b-2 border-accent-gold font-label text-label-lg text-primary transition-colors">Description</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="specifications" class="pdp-tab pb-2 border-b-2 border-transparent font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors">Specifications</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="reviews" class="pdp-tab pb-2 border-b-2 border-transparent font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors">Reviews (324)</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="warranty" class="pdp-tab pb-2 border-b-2 border-transparent font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors">Warranty</button>
+          </div>
+        </div>
+
+        <!-- Tab Panels -->
+        <div class="pt-gutter-lg">
+          <!-- Description Tab -->
+          <div id="tab-panel-description" class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+            <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+              <h2 class="font-headline text-headline-lg text-primary" data-design-text-token="headline-lg">Engineered for Precision &amp; Presence</h2>
+              <p id="product-desc" class="font-body text-body-lg text-on-surface leading-relaxed">
+                The Midnight Sovereign Automatic Chronograph pairs a 41mm brushed 316L stainless steel case with a deep sunburst black dial and warm gold-toned tachymeter accents. Driven by a 26-jewel Swiss automatic caliber beating at 28,800 vph, it delivers a 48-hour power reserve visible through an exhibition sapphire caseback.
+              </p>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm pt-2">
+                <li class="flex items-start gap-2 font-body text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-title-md text-success shrink-0">check_circle</span>
+                  <span>Anti-reflective domed sapphire crystal</span>
+                </li>
+                <li class="flex items-start gap-2 font-body text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-title-md text-success shrink-0">check_circle</span>
+                  <span>Super-LumiNova hands &amp; baton indices</span>
+                </li>
+                <li class="flex items-start gap-2 font-body text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-title-md text-success shrink-0">check_circle</span>
+                  <span>100m (10 ATM) water resistance with screw-down crown</span>
+                </li>
+                <li class="flex items-start gap-2 font-body text-body-md text-on-surface">
+                  <span class="material-symbols-outlined text-title-md text-success shrink-0">check_circle</span>
+                  <span>Solid-link steel bracelet with butterfly deployment clasp</span>
+                </li>
+              </ul>
+            </div>
+            <div class="lg:col-span-5 bg-surface-container rounded-md p-gutter-lg border border-outline-variant flex flex-col gap-gutter-sm">
+              <h3 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">What’s in the Box</h3>
+              <ul class="flex flex-col gap-2 font-body text-body-md text-on-surface">
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-secondary">inventory_2</span><span id="box-watch-name">Midnight Sovereign Automatic Chronograph</span></li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-secondary">workspace_premium</span><span>Numbered Certificate of Authenticity</span></li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-secondary">menu_book</span><span>5-Year International Warranty Card &amp; Manual</span></li>
+                <li class="flex items-center gap-2"><span class="material-symbols-outlined text-title-md text-secondary">cleaning_services</span><span>Microfiber Polishing Cloth &amp; Travel Pouch</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Specifications Tab -->
+          <div id="tab-panel-specifications" class="tab-panel" hidden>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg bg-surface-card border border-outline-variant rounded-md p-gutter-lg">
+              <dl class="divide-y divide-outline-variant">
+                <div class="py-2.5 flex justify-between gap-4"><dt class="font-body text-body-md text-on-surface-variant">Brand</dt><dd class="font-label text-label-lg text-primary">WatchVerse</dd></div>
+                <div class="py-2.5 flex justify-between gap-4"><dt class="font-body text-body-md text-on-surface-variant">Collection</dt><dd class="font-label text-label-lg text-primary">Sovereign Collection</dd></div>
+                <div class="py-2.5 flex justify-between gap-4"><dt class="font-body text-body-md text-on-surface-variant">Model / SKU</dt><dd class="font-mono text-mono-sm text-primary">WV-SOV-41BLK</dd></div>
+                <div class="py-2.5 flex justify-between gap-4"><dt class="font-body text-body-md text-on-surface-variant">Movement</dt><dd class="font-label text-label-lg text-primary">Swiss Automatic (26 Jewels)</dd></div>
+                <div class="py-2.5 flex justify-between gap-4"><dt class="font-body text-body-md text-on-surface-variant">Power Reserve</dt><dd class="font-label text-label-lg text-primary">48 Hours</dd></div>
+                <div class="py-2.5 flex justify-between gap-4"><dt class="font-body text-body-md text-on-surface-variant">Gender</dt><dd class="font-label text-label-lg text-primary">Men</dd></div>
+              </dl>
+              <dl class="divide-y divide-outline-variant">
+                <div class="py-2.5 flex justify-between gap-4"><dt class="font-body text-body-md text-on-surface-variant">Case Material</dt><dd class="font-label text-label-lg text-primary">316L Stainless Steel</dd></div>
+                <div class="py-2.5 flex justify-between gap-4"><dt class="font-body text-body-md text-on-surface-variant">Case Diameter &amp; Thickness</dt><dd class="font-label text-label-lg text-primary">41mm × 11.8mm</dd></div>
+                <div class="py-2.5 flex justify-between gap-4"><dt class="font-body text-body-md text-on-surface-variant">Glass Material</dt><dd class="font-label text-label-lg text-primary">Scratch-Resistant Sapphire</dd></div>
+                <div class="py-2.5 flex justify-between gap-4"><dt class="font-body text-body-md text-on-surface-variant">Lock Mechanism</dt><dd class="font-label text-label-lg text-primary">Push-Button Butterfly Clasp</dd></div>
+                <div class="py-2.5 flex justify-between gap-4"><dt class="font-body text-body-md text-on-surface-variant">Water Resistance</dt><dd class="font-label text-label-lg text-primary">100m / 10 ATM</dd></div>
+                <div class="py-2.5 flex justify-between gap-4"><dt class="font-body text-body-md text-on-surface-variant">Warranty Period</dt><dd class="font-label text-label-lg text-primary">60 Months (5 Years)</dd></div>
+              </dl>
+            </div>
+          </div>
+
+          <!-- Reviews Tab -->
+          <div id="tab-panel-reviews" class="tab-panel" hidden>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+              <div class="lg:col-span-4 bg-surface-card border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex items-baseline gap-3">
+                  <span class="font-display text-display-xl text-primary tabular-nums">4.8</span>
+                  <div>
+                    <div class="flex items-center text-accent-gold">
+                      <span class="material-symbols-outlined text-title-md" style="font-variation-settings:&#39;FILL&#39; 1">star</span>
+                      <span class="material-symbols-outlined text-title-md" style="font-variation-settings:&#39;FILL&#39; 1">star</span>
+                      <span class="material-symbols-outlined text-title-md" style="font-variation-settings:&#39;FILL&#39; 1">star</span>
+                      <span class="material-symbols-outlined text-title-md" style="font-variation-settings:&#39;FILL&#39; 1">star</span>
+                      <span class="material-symbols-outlined text-title-md" style="font-variation-settings:&#39;FILL&#39; 1">star_half</span>
+                    </div>
+                    <p class="font-body text-body-md text-on-surface-variant">Based on 324 verified reviews</p>
+                  </div>
+                </div>
+                <form id="review-form" class="flex flex-col gap-2.5 pt-3 border-t border-outline-variant">
+                  <span class="font-label text-label-lg text-primary">Write a Review</span>
+                  <input id="review-author" type="text" required placeholder="Your name" class="w-full min-w-0 rounded-sm border border-outline bg-surface-container-low px-3 py-2 font-body text-body-md">
+                  <textarea id="review-text" rows="2" required placeholder="Share your experience..." class="w-full min-w-0 rounded-sm border border-outline bg-surface-container-low px-3 py-2 font-body text-body-md"></textarea>
+                  <button type="submit" class="px-4 py-2 rounded-sm bg-primary text-on-primary font-label text-label-sm hover:bg-secondary transition-colors">Submit Review</button>
+                </form>
+              </div>
+              <div id="reviews-list" class="lg:col-span-8 flex flex-col gap-gutter-md">
+                <article class="bg-surface-card border border-outline-variant rounded-md p-gutter-md flex flex-col gap-2">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-lg text-primary">Aarav Mehta • <span class="text-success font-body text-body-md">Verified Buyer</span></span>
+                    <span class="font-body text-body-md text-on-surface-variant">Dec 18, 2026</span>
+                  </div>
+                  <p class="font-body text-body-md text-on-surface">The gold tachymeter against the matte black dial looks far richer in person. Keeps accurate time within +2 seconds/day and the bracelet weight feels solid.</p>
+                </article>
+                <article class="bg-surface-card border border-outline-variant rounded-md p-gutter-md flex flex-col gap-2">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-lg text-primary">Rohan Kapoor • <span class="text-success font-body text-body-md">Verified Buyer</span></span>
+                    <span class="font-body text-body-md text-on-surface-variant">Dec 11, 2026</span>
+                  </div>
+                  <p class="font-body text-body-md text-on-surface">Delivered to Mumbai in under 24 hours in the signature walnut presentation box. Instant compliment magnet at formal dinners.</p>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <!-- Warranty Tab -->
+          <div id="tab-panel-warranty" class="tab-panel" hidden>
+            <div class="bg-surface-card border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <h3 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">5-Year International WatchVerse Warranty</h3>
+              <p class="font-body text-body-lg text-on-surface">Every WatchVerse timepiece is backed by a comprehensive 60-month movement and manufacturing warranty valid across all authorized WatchVerse boutiques in India and worldwide.</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+                <div class="p-gutter-md rounded-sm bg-surface-container">
+                  <span class="font-label text-label-lg text-primary">Covered</span>
+                  <p class="font-body text-body-md text-on-surface-variant mt-1">Automatic caliber accuracy, chronograph pushers, water-resistance seals, and clasp mechanics.</p>
+                </div>
+                <div class="p-gutter-md rounded-sm bg-surface-container">
+                  <span class="font-label text-label-lg text-primary">Complimentary Service</span>
+                  <p class="font-body text-body-md text-on-surface-variant mt-1">Free ultrasonic bracelet cleaning and pressure testing every 12 months at any boutique.</p>
+                </div>
+                <div class="p-gutter-md rounded-sm bg-surface-container">
+                  <span class="font-label text-label-lg text-primary">Concierge Pickup</span>
+                  <p class="font-body text-body-md text-on-surface-variant mt-1">Insured doorstep pickup and drop for warranty servicing across 18,000+ Indian pincodes.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- You May Also Like -->
+      <section aria-label="You may also like" class="mt-section">
+        <div class="flex items-center justify-between gap-gutter-md mb-gutter-lg">
+          <h2 class="font-display text-display-lg text-primary" data-design-text-token="display-lg">You May Also Like</h2>
+          <a href="../watchverse-collection/WatchVerseCollection.html" class="inline-flex items-center gap-1 font-label text-label-lg text-secondary hover:text-primary transition-colors">
+            <span>View All Similar Watches</span>
+            <span class="material-symbols-outlined text-title-md">chevron_right</span>
+          </a>
+        </div>
+
+        <div id="related-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark-banner text-on-dark-banner mt-section py-gutter-xl px-gutter-md lg:px-page-margin border-t border-outline-variant">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-2.5">
+          <span class="font-headline text-headline-md text-accent-gold-light">WATCHVERSE</span>
+          <span class="font-body text-body-md text-on-dark-banner/70">© 2026 WatchVerse Horology. All rights reserved.</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-lg font-label text-label-sm">
+          <a href="../watchverse-home/WatchVerseHome.html" class="hover:text-accent-gold-light transition-colors">Home</a>
+          <a href="../watchverse-collection/WatchVerseCollection.html" class="hover:text-accent-gold-light transition-colors">All Collections</a>
+          <button type="button" id="footer-ai-btn" class="text-accent-gold-light hover:underline">Ask WatchVerse AI</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" hidden class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-dark-banner text-on-dark-banner border border-accent-gold/40 shadow-lg font-label text-label-lg flex items-center gap-2">
+    <span class="material-symbols-outlined text-title-md text-accent-gold-light">check_circle</span>
+    <span id="toast-msg">Updated</span>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div id="cart-drawer-backdrop" hidden class="fixed inset-0 z-50 bg-dark-banner/60 backdrop-blur-xs flex justify-end">
+    <aside aria-label="Shopping bag" class="w-full max-w-md bg-surface h-full flex flex-col border-l border-outline-variant">
+      <div class="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between">
+        <h2 class="font-headline text-headline-md text-primary">Your Shopping Bag</h2>
+        <button type="button" id="close-cart-btn" class="p-1.5 rounded-sm hover:bg-surface-container" aria-label="Close bag">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div id="cart-items" class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md"></div>
+      <div class="p-gutter-lg border-t border-outline-variant bg-surface-container-low flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between font-label text-label-lg">
+          <span>Subtotal</span>
+          <span id="cart-subtotal" class="tabular-nums text-primary">₹0</span>
+        </div>
+        <a href="../watchverse-checkout/WatchVerseCheckout.html" id="cart-checkout-btn" class="w-full py-3 rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-secondary transition-colors text-center block">Proceed to Checkout</a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Wishlist Drawer -->
+  <div id="wishlist-drawer-backdrop" hidden class="fixed inset-0 z-50 bg-dark-banner/60 backdrop-blur-xs flex justify-end">
+    <aside aria-label="Wishlist" class="w-full max-w-md bg-surface h-full flex flex-col border-l border-outline-variant">
+      <div class="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between">
+        <h2 class="font-headline text-headline-md text-primary">Your Wishlist</h2>
+        <button type="button" id="close-wishlist-btn" class="p-1.5 rounded-sm hover:bg-surface-container" aria-label="Close wishlist">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div id="wishlist-items" class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md"></div>
+    </aside>
+  </div>
+
+  <!-- 360 / Video / Zoom / EMI / Buy Now Modal -->
+  <div id="utility-modal-backdrop" hidden class="fixed inset-0 z-50 bg-dark-banner/70 backdrop-blur-xs flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-xl bg-surface rounded-lg border border-outline-variant overflow-hidden shadow-2xl">
+      <div class="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between">
+        <h3 id="utility-modal-title" class="font-headline text-headline-md text-primary">Detail View</h3>
+        <button type="button" id="close-utility-modal" class="p-1.5 rounded-sm hover:bg-surface-container" aria-label="Close modal">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div id="utility-modal-body" class="p-gutter-lg"></div>
+    </div>
+  </div>
+
+  <!-- Bottom-Right WatchVerse AI Bot -->
+  <div class="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-gutter-sm">
+    <div id="ai-drawer" hidden class="w-80 sm:w-96 bg-surface border border-outline-variant rounded-lg shadow-2xl overflow-hidden flex flex-col max-h-[520px]">
+      <div class="bg-dark-banner text-on-dark-banner px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-full bg-accent-gold text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md">smart_toy</span>
+          </span>
+          <div>
+            <p class="font-label text-label-lg text-on-dark-banner leading-none">WatchVerse Concierge</p>
+            <p class="font-label text-label-sm text-accent-gold-light mt-0.5">Online • Cart &amp; Spec Assistant</p>
+          </div>
+        </div>
+        <button type="button" id="close-ai-btn" class="p-1 rounded-sm hover:bg-on-dark-banner/10 text-on-dark-banner" aria-label="Minimize AI assistant">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <div id="ai-messages" class="flex-1 overflow-y-auto p-3.5 flex flex-col gap-3 bg-surface-container-low">
+        <div class="bg-surface-card border border-outline-variant rounded-md p-3 font-body text-body-md text-on-surface">
+          Welcome! I can help you with the <strong>Midnight Sovereign Chronograph</strong>, add or remove watches from your bag, or compare similar timepieces.
+        </div>
+        <div class="bg-surface-card border border-outline-variant rounded-md p-2.5 flex items-center gap-2.5">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDkHdpFkItLsi3UJj--EOKnD8wEpPi7RR05_VDKyrRfNY_rH9Gjt3jEbIu9iFTixqWZ5Empq8R96PZQAkcsK1Z-3_z5BXn6FTGBeRft39CvYWXLOg-Ys5oqAIM_gtCofleWG8Ka9qm06ZG0nraFkSlHjFKywHu9n5ZxVMnKcaThGWUTDe3EMu4KgajtLwx-VZUHlrwasSVMuntGJZ6tq9-EFYO3bzY3eK-pY9Nye0Bsf7UPV8GYJj7F3B-5_a0" alt="Midnight Sovereign" class="w-12 h-12 rounded-sm object-cover shrink-0" data-stitch-original-src="392a41f242750820===../../images/pdp_sovereign_main.jpg">
+          <div class="flex-1 min-w-0">
+            <p class="font-label text-label-sm text-primary truncate">Midnight Sovereign</p>
+            <p class="font-body text-body-md text-secondary tabular-nums">₹42,999</p>
+          </div>
+          <button type="button" data-ai-add="sovereign" class="px-2.5 py-1 rounded-sm bg-primary text-on-primary font-label text-label-sm hover:bg-secondary shrink-0">+ Add</button>
+        </div>
+      </div>
+
+      <div class="px-3 py-2 border-t border-outline-variant bg-surface flex flex-wrap gap-1.5">
+        <button type="button" data-ai-chip="Add Midnight Sovereign to bag" class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-secondary-container font-label text-label-sm text-on-surface">+ Add Sovereign</button>
+        <button type="button" data-ai-chip="Remove from bag" class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-secondary-container font-label text-label-sm text-on-surface">Remove from bag</button>
+        <button type="button" data-ai-chip="Show green dial alternative" class="px-2.5 py-1 rounded-full bg-surface-container hover:bg-secondary-container font-label text-label-sm text-on-surface">Green dial option</button>
+      </div>
+
+      <form id="ai-form" class="p-2.5 border-t border-outline-variant bg-surface flex items-center gap-2">
+        <input id="ai-input" type="text" placeholder="Ask about specs, cart, delivery..." class="flex-1 min-w-0 rounded-full border border-outline bg-surface-container-low px-3.5 py-1.5 font-body text-body-md focus:border-primary focus:ring-0">
+        <button type="submit" class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-secondary shrink-0" aria-label="Send message">
+          <span class="material-symbols-outlined text-title-md">send</span>
+        </button>
+      </form>
+    </div>
+
+    <button type="button" id="ai-fab" class="inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-dark-banner text-on-dark-banner border border-accent-gold/50 shadow-xl hover:bg-primary transition-colors duration-state-change">
+      <span class="material-symbols-outlined text-headline-md text-accent-gold-light">smart_toy</span>
+      <span class="font-label text-label-lg">WatchVerse AI</span>
+    </button>
+  </div>
+
+  <script data-stitch-original-script="392a41f242750820===../../images/pdp_sovereign_main.jpg|||f376b59d999c8980===../../images/pdp_sovereign_dial_macro.jpg|||4b16cba214ee6bba===../../images/pdp_sovereign_side.jpg|||e3258321b916abd3===../../images/pdp_sovereign_clasp.jpg|||392a41f242750820===../../images/pdp_sovereign_main.jpg|||c9033ce80529c013===../../images/watch_sovereign_gold.jpg|||c9033ce80529c013===../../images/watch_sovereign_gold.jpg|||b2196dbe5acbcfeb===../../images/watch_omega_seamaster.jpg|||8c9be1d503510ebc===../../images/watch_heritage_classic.jpg|||8c9be1d503510ebc===../../images/watch_heritage_classic.jpg|||c2287762a9e6bd4c===../../images/watch_eclat_rosegold.jpg|||c2287762a9e6bd4c===../../images/watch_eclat_rosegold.jpg|||60500ac4d43fe680===../../images/watch_noir_chronograph.jpg|||60500ac4d43fe680===../../images/watch_noir_chronograph.jpg|||60500ac4d43fe680===../../images/watch_noir_chronograph.jpg|||02bc10a1099737aa===../../images/watch_karishma_green.jpg|||ee4ac660ceb80ee8===../../images/watch_smart_celestor.jpg|||ee4ac660ceb80ee8===../../images/watch_smart_celestor.jpg|||f0c0554145a758ac===../../images/watch_aurelia_classic.jpg|||f0c0554145a758ac===../../images/watch_aurelia_classic.jpg|||1d7670cc630ea104===../../images/watch_meridian_chrono.jpg|||1d7670cc630ea104===../../images/watch_meridian_chrono.jpg|||3f1475a74823b340===../../images/watch_tissot_prx.jpg|||b2196dbe5acbcfeb===../../images/watch_omega_seamaster.jpg|||3b6e4f89370b6d15===../../images/watch_tag_carrera.jpg|||b1dbaab6d2f5a147===../../images/watch_longines_master.jpg|||e2e30267df16e7a3===../../images/watch_montblanc_gmt.jpg|||c39f4c696e9b7a55===../../images/watch_cartier_santos.jpg|||3f1475a74823b340===../../images/watch_tissot_prx.jpg|||b2196dbe5acbcfeb===../../images/watch_omega_seamaster.jpg|||02bc10a1099737aa===../../images/watch_karishma_green.jpg|||392a41f242750820===../../images/pdp_sovereign_main.jpg|||f376b59d999c8980===../../images/pdp_sovereign_dial_macro.jpg|||4b16cba214ee6bba===../../images/pdp_sovereign_side.jpg|||e3258321b916abd3===../../images/pdp_sovereign_clasp.jpg">
+    (function () {
+      var galleryImages = [
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrDkHdpFkItLsi3UJj--EOKnD8wEpPi7RR05_VDKyrRfNY_rH9Gjt3jEbIu9iFTixqWZ5Empq8R96PZQAkcsK1Z-3_z5BXn6FTGBeRft39CvYWXLOg-Ys5oqAIM_gtCofleWG8Ka9qm06ZG0nraFkSlHjFKywHu9n5ZxVMnKcaThGWUTDe3EMu4KgajtLwx-VZUHlrwasSVMuntGJZ6tq9-EFYO3bzY3eK-pY9Nye0Bsf7UPV8GYJj7F3B-5_a0', alt: 'Midnight Sovereign Automatic Chronograph — Hero View' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrDcAOAI6K9cHlXQ_ZQjvBN8oAy5fSuTjQEAzp4ZPSQ-fRgeXjE5dcLS-uSe-rUwIsGD6hk92zpMZLFBXcyQmPJXoN3SYYwftJqpte9T64ugKRMeUnr2fvXNVVL07ML85R5SaS30uDTlHOvewh44lJ_WdO31k2QBbHxh584qy7xYd696E6X7usHYw9yezkzBiqPaAzVTlIc1h0vyyFRRyNliMbXdre5U1ToSFkyU-mZSnV1FV9PTTClV31VNg9KzxDqOLwY', alt: 'Midnight Sovereign — Dial Macro' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCtCG3Eqwq86A1GU7MrwMDadWld5pUgU807U1gkq5hUD7d_gbfXp_wmxsqcydP_9AWbLNHcBosISEgfMH6Ie0WZBsX02F7xi1valAKNRCdoAgsPvir7EsfSqAhLAH-4XxTjKQqc_j2YibO1HYWKdIn24xRWcblKo8K9EsfYS5bv9GCKokW9S5IXaaowHcTYUwfExk5wuE1B5zywvvEGkzgdvxXa7cv_dHzRbKcN2K6XT44XLqPQUwBQXJqq4Q', alt: 'Midnight Sovereign — Side Profile' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrDKfu1Fw4ForL4OPQz-DWqxin2izvgNQFdY9EDm2bxK-O59-orCYzyvkilBJ2ksaEYj8OVp00K5CVXonzOrhFHqQdoiPkvbyoZrq7M1WPSipO5gv48FYLIPXLz9eU_q_bg5bjz1U5IW9IIYJmy_n4OF4OttFBjyITFxroosrK6l3LFO7Ks1YQPhao4kthIwrz20cvfI--w5Kx1rmAqtn-SCAmnjiTxqsR3pj4WBG8Nn7817JDLstNnF0VnRNbk', alt: 'Midnight Sovereign — Butterfly Clasp Detail' }
+      ];
+
+      var catalog = {
+        'sovereign': { id: 'sovereign', brand: 'WATCHVERSE', name: 'Midnight Sovereign Chronograph', subtitle: '41mm • Automatic', price: 42999, mrp: 64999, discount: '34% OFF', rating: 4.8, reviews: 324, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDkHdpFkItLsi3UJj--EOKnD8wEpPi7RR05_VDKyrRfNY_rH9Gjt3jEbIu9iFTixqWZ5Empq8R96PZQAkcsK1Z-3_z5BXn6FTGBeRft39CvYWXLOg-Ys5oqAIM_gtCofleWG8Ka9qm06ZG0nraFkSlHjFKywHu9n5ZxVMnKcaThGWUTDe3EMu4KgajtLwx-VZUHlrwasSVMuntGJZ6tq9-EFYO3bzY3eK-pY9Nye0Bsf7UPV8GYJj7F3B-5_a0', badge: 'BESTSELLER', desc: 'The Midnight Sovereign Automatic Chronograph pairs a 41mm brushed 316L stainless steel case with a deep sunburst black dial and warm gold-toned tachymeter accents.' },
+        'sovereign-gold': { id: 'sovereign-gold', brand: 'WATCHVERSE', name: 'Sovereign Gold Automatic', subtitle: '41mm • Gold Dial • Automatic', price: 34999, mrp: 49999, discount: '30% OFF', rating: 4.9, reviews: 218, img: 'https://lh3.googleusercontent.com/aida/ALJJyrAFQGN-l0tUhEc-Hj7g3oEp1WwcONzHOQ1uH5Ct8gaC8DgXHPfH9VHyQzSD1ufO0hkbaeoG5tSVfOOEav_wveplZKVOsGLSaEL6P-j660dDzORUZS_ihphmhdDupnOAA3vG4L3Me5DxZG71EwvLIafyhyOR1QUtCnghsHdl-2mCGFR2_98go5xpngWHn0TEO219V98IU_1f5rQqE82aXZxBkh83jLz8zD0bbnkOt_4VkV5gz85YVf35NHiBzKd5', badge: 'SIGNATURE', desc: 'Crafted in brushed champagne-gold PVD steel with an exhibition caseback and 48-hour automatic power reserve.' },
+        'wv-sovereign-gold': { id: 'wv-sovereign-gold', brand: 'WATCHVERSE', name: 'Sovereign Gold Automatic', subtitle: '41mm • Gold Dial • Automatic', price: 34999, mrp: 49999, discount: '30% OFF', rating: 4.9, reviews: 218, img: 'https://lh3.googleusercontent.com/aida/ALJJyrAFQGN-l0tUhEc-Hj7g3oEp1WwcONzHOQ1uH5Ct8gaC8DgXHPfH9VHyQzSD1ufO0hkbaeoG5tSVfOOEav_wveplZKVOsGLSaEL6P-j660dDzORUZS_ihphmhdDupnOAA3vG4L3Me5DxZG71EwvLIafyhyOR1QUtCnghsHdl-2mCGFR2_98go5xpngWHn0TEO219V98IU_1f5rQqE82aXZxBkh83jLz8zD0bbnkOt_4VkV5gz85YVf35NHiBzKd5', badge: 'SIGNATURE', desc: 'Crafted in brushed champagne-gold PVD steel with an exhibition caseback and 48-hour automatic power reserve.' },
+        'heritage': { id: 'heritage', brand: 'OMEGA', name: 'Heritage Blue Chronograph', subtitle: '42mm • Automatic', price: 39999, mrp: 57999, discount: '31% OFF', rating: 4.7, reviews: 189, img: 'https://lh3.googleusercontent.com/aida/ALJJyrAYKFmCJuTHEOCw7hwXfreHKTC3ZePvfvWIi1-njAeetbS7IqvwA-5Ub6dy4_kQ0uVCCu0APVmaglaW79QUM-OwGn5eo63FOOfJB1SPFm0dYXJKt0UbJlXZRnl7Br7gsXeUbeW9jJgbnzEu2eJsz-4TlFXN4tw8x02pWazQau0LSGpjmOAPoBeKAFEeGF040Y5mPFbqnvuSkBwcYIxnVzgCsu_Wt3ZODSWcr5_UNt42Q87xGwk-WeKeg_ORWd1Gyzw', badge: 'HERITAGE', desc: 'Deep ocean-blue dial paired with a ceramic tachymeter bezel and Swiss automatic caliber.' },
+        'heritage-classic': { id: 'heritage-classic', brand: 'WATCHVERSE', name: 'Heritage Classic 42mm', subtitle: '42mm • Ivory Dial • Leather', price: 18499, mrp: 24999, discount: '26% OFF', rating: 4.7, reviews: 164, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBMRXrnRvFuauhonF_5nafHAnXqaZazLUcB3BrGM8NAmZs27VLOkHknQCuQcdjBTpzUDfsl1tzpwQwR9c7WhQoceYyVAnXVG-a0alGHYxRPNeBKv-K0sSwZfu22kpD3t4Ijo9gayxpbT5jkkBfEJigA_54E3VaKQMf3MQKLnTXvm5Kn2Hiyy0zS1sPn7Tw2ZUPVHuWd17CuqoTUXbPi5JUxmTlLyBBlBqpwKJBpBo6VZOQBcjXYtzX5EbGvt5V48WmL', badge: 'CLASSIC', desc: 'Timeless ivory dress dial with Roman numerals, sapphire crystal, and hand-stitched Italian calfskin strap.' },
+        'wv-heritage-classic': { id: 'wv-heritage-classic', brand: 'WATCHVERSE', name: 'Heritage Classic 42mm', subtitle: '42mm • Ivory Dial • Leather', price: 18499, mrp: 24999, discount: '26% OFF', rating: 4.7, reviews: 164, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBMRXrnRvFuauhonF_5nafHAnXqaZazLUcB3BrGM8NAmZs27VLOkHknQCuQcdjBTpzUDfsl1tzpwQwR9c7WhQoceYyVAnXVG-a0alGHYxRPNeBKv-K0sSwZfu22kpD3t4Ijo9gayxpbT5jkkBfEJigA_54E3VaKQMf3MQKLnTXvm5Kn2Hiyy0zS1sPn7Tw2ZUPVHuWd17CuqoTUXbPi5JUxmTlLyBBlBqpwKJBpBo6VZOQBcjXYtzX5EbGvt5V48WmL', badge: 'CLASSIC', desc: 'Timeless ivory dress dial with Roman numerals, sapphire crystal, and hand-stitched Italian calfskin strap.' },
+        'rosegold': { id: 'rosegold', brand: 'WATCHVERSE', name: 'Eternal Rose Gold Automatic', subtitle: '40mm • Automatic', price: 46499, mrp: 62999, discount: '26% OFF', rating: 4.9, reviews: 256, img: 'https://lh3.googleusercontent.com/aida/ALJJyrB2OA9W1Kq6QZseL-S1T8b_LHWdxMeGNkxgCJk2k_ap8Q81rXZlm6AwK2Otcl0MKFlVgci2meSn3dJryy6e_KA6xLLXZvXwkMNvHn5AEWa4XgOslWE6AGa9QIGkAwaqPjUgYPUZdMvsZAExUNKjBWn60hyEOD53qWyMUZ43QtqVt60haJdj5XOnPmn5M4q0xYQ8xaPDl3_PK0oQ76kCEEvOG5Te7RRrHC02eDtOmsnB_rwvMdARvT4nzLh6du6mCw', badge: 'LUXURY', desc: 'Warm 18K rose-gold tone case with a sunburst mother-of-pearl dial and Milanese mesh bracelet.' },
+        'eclat-rosegold': { id: 'eclat-rosegold', brand: 'WATCHVERSE', name: 'Éclat Rose Gold Mesh', subtitle: '36mm • Rose Gold • Mesh', price: 24999, mrp: 32999, discount: '24% OFF', rating: 4.9, reviews: 192, img: 'https://lh3.googleusercontent.com/aida/ALJJyrB2OA9W1Kq6QZseL-S1T8b_LHWdxMeGNkxgCJk2k_ap8Q81rXZlm6AwK2Otcl0MKFlVgci2meSn3dJryy6e_KA6xLLXZvXwkMNvHn5AEWa4XgOslWE6AGa9QIGkAwaqPjUgYPUZdMvsZAExUNKjBWn60hyEOD53qWyMUZ43QtqVt60haJdj5XOnPmn5M4q0xYQ8xaPDl3_PK0oQ76kCEEvOG5Te7RRrHC02eDtOmsnB_rwvMdARvT4nzLh6du6mCw', badge: 'WOMEN', desc: 'Refined 36mm rose-gold case with minimalist baton indices and a supple Milanese mesh bracelet.' },
+        'abyss': { id: 'abyss', brand: 'WATCHVERSE', name: 'Abyss Diver 300m', subtitle: '43mm • Automatic', price: 36999, mrp: 49999, discount: '26% OFF', rating: 4.8, reviews: 142, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCSdby-U8WaBFmoR3DCsDa7spl8GJ8F6wo1ufGf1XmFPxDUx-V7SMVz9LNNMDfyl4w-PEZKQPKp5shigzY9uh12YRKJoPK7p0D0g-nuetaUIcrRBlILcxyJ9tZCjsytvq-VaLSgbaKgS2D35-xOYesGEYKbqMpYYuLdZ9vtWWYycEJy9lCSPgM0AwpxgZmkG5U6JJgawUEp0tJ0Fg5o85qtq44558k47RV3h6MBQLhkRcWuPOW2ePxjyRYMY_1kDK8E', badge: 'DIVER', desc: '300m water-resistant dive chronograph with unidirectional ceramic bezel and luminous markers.' },
+        'noir-chronograph': { id: 'noir-chronograph', brand: 'WATCHVERSE', name: 'Noir Chronograph 43mm', subtitle: '43mm • Matte Black • Steel', price: 27999, mrp: 36999, discount: '24% OFF', rating: 4.8, reviews: 175, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCSdby-U8WaBFmoR3DCsDa7spl8GJ8F6wo1ufGf1XmFPxDUx-V7SMVz9LNNMDfyl4w-PEZKQPKp5shigzY9uh12YRKJoPK7p0D0g-nuetaUIcrRBlILcxyJ9tZCjsytvq-VaLSgbaKgS2D35-xOYesGEYKbqMpYYuLdZ9vtWWYycEJy9lCSPgM0AwpxgZmkG5U6JJgawUEp0tJ0Fg5o85qtq44558k47RV3h6MBQLhkRcWuPOW2ePxjyRYMY_1kDK8E', badge: 'CHRONO', desc: 'Stealth matte-black tachymeter dial with triple sub-registers and brushed 316L steel bracelet.' },
+        'wv-noir-chrono': { id: 'wv-noir-chrono', brand: 'WATCHVERSE', name: 'Noir Chronograph 43mm', subtitle: '43mm • Matte Black • Steel', price: 27999, mrp: 36999, discount: '24% OFF', rating: 4.8, reviews: 175, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCSdby-U8WaBFmoR3DCsDa7spl8GJ8F6wo1ufGf1XmFPxDUx-V7SMVz9LNNMDfyl4w-PEZKQPKp5shigzY9uh12YRKJoPK7p0D0g-nuetaUIcrRBlILcxyJ9tZCjsytvq-VaLSgbaKgS2D35-xOYesGEYKbqMpYYuLdZ9vtWWYycEJy9lCSPgM0AwpxgZmkG5U6JJgawUEp0tJ0Fg5o85qtq44558k47RV3h6MBQLhkRcWuPOW2ePxjyRYMY_1kDK8E', badge: 'CHRONO', desc: 'Stealth matte-black tachymeter dial with triple sub-registers and brushed 316L steel bracelet.' },
+        'forest': { id: 'forest', brand: 'TITAN', name: 'Forest Classic Automatic', subtitle: '39mm • Green Dial • Steel', price: 34999, mrp: 45999, discount: '24% OFF', rating: 4.6, reviews: 98, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCCr1gt66-lffG7gv-8mh-s-GSgo46A4txtopf4hCn6EatfSOsGWb4ltRCvVGEe979ks18m0v7Y5dpVzFBVP7hwy8NytzBstEqzeuk2cpCoushl0sOoc9H4lAjZrfKO57D2qFMYOtUAuwaC7o8QcNQfSoyVrokw2hnlgAX7-Qbc8KOfJF0BZS93hzUiGUZIgIkVYVxm7U0IzzuNkvrvOdzvngcT703IMFIJmL2HCfgBdAxzEvzpK6A49l-EMNaM7g', badge: 'TRENDING', desc: 'Emerald sunburst green dial with applied silver indices and solid stainless steel bracelet.' },
+        'celestor-smart': { id: 'celestor-smart', brand: 'WATCHVERSE', name: 'Celestor AMOLED Smart', subtitle: '45mm • AMOLED • Titanium', price: 14999, mrp: 19999, discount: '25% OFF', rating: 4.7, reviews: 310, img: 'https://lh3.googleusercontent.com/aida/ALJJyrA3yd1G8fPh9nEOGO-jXUQWMxnjQ6r6oBLerePTcNF1ES9k5ZpOoX11QAxZIaBs0SMPprLsVAjpED0C9lN2Fml8ILku5UPA-imu8-nP0dFOE7rAHyJky_NGDFloSxoMHWMfw6cvR4xVTwGAhZcBaXyh91Suy3O7pQI_TIsb8COOLuzKMLnTQQ_u93G2sV4rMc_bs6hR2aZFR1Xfq00hqK_lvO6jydGWarpNssr0pRCVsU6LS1ESzuokEl8amErMRg', badge: 'SMART', desc: 'Sapphire AMOLED display with 14-day battery, dual-band GPS, and titanium bezel.' },
+        'titan-celestor-smart': { id: 'titan-celestor-smart', brand: 'TITAN', name: 'Titan Celestor Smart', subtitle: '45mm • AMOLED • GPS', price: 14999, mrp: 19999, discount: '25% OFF', rating: 4.7, reviews: 310, img: 'https://lh3.googleusercontent.com/aida/ALJJyrA3yd1G8fPh9nEOGO-jXUQWMxnjQ6r6oBLerePTcNF1ES9k5ZpOoX11QAxZIaBs0SMPprLsVAjpED0C9lN2Fml8ILku5UPA-imu8-nP0dFOE7rAHyJky_NGDFloSxoMHWMfw6cvR4xVTwGAhZcBaXyh91Suy3O7pQI_TIsb8COOLuzKMLnTQQ_u93G2sV4rMc_bs6hR2aZFR1Xfq00hqK_lvO6jydGWarpNssr0pRCVsU6LS1ESzuokEl8amErMRg', badge: 'SMART', desc: 'Built for adventure with barometric altimeter, 100+ sports modes, and sapphire AMOLED display.' },
+        'aurelia-classic': { id: 'aurelia-classic', brand: 'TIMEX', name: 'Aurelia Classic 40mm', subtitle: '40mm • Silver Dial • Leather', price: 4995, mrp: 6995, discount: '29% OFF', rating: 4.6, reviews: 412, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDsm3H3czZAyEVmMWfQ_LsDJrWDkhGTv-NCvWsjdmFi8AhvveMCqO46Vcxgr0MTQ9TCeEh2XA_uUy6_W2044vpgM2kHbLti9feiD00xYTGm1h9u1_aAIIj3uqTlL7X4BirIz1un_2Fz5QmZ1V8GfGFNDXui8tMYfG_Lc8qqhOw0O0bsU-tdxW3k8BfJMRdsmCJcLXancmZBTBXGf5438BTFYTikzJyKIwn-2wY4N-pRAcMg53rZerjo8c5iMOE2ySw', badge: 'VALUE', desc: 'Everyday elegance with a crisp silver-white dial, date window, and genuine black leather strap.' },
+        'wv-aurelia-classic': { id: 'wv-aurelia-classic', brand: 'WATCHVERSE', name: 'Aurelia Classic 40mm', subtitle: '40mm • Silver Dial • Leather', price: 4995, mrp: 6995, discount: '29% OFF', rating: 4.6, reviews: 412, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDsm3H3czZAyEVmMWfQ_LsDJrWDkhGTv-NCvWsjdmFi8AhvveMCqO46Vcxgr0MTQ9TCeEh2XA_uUy6_W2044vpgM2kHbLti9feiD00xYTGm1h9u1_aAIIj3uqTlL7X4BirIz1un_2Fz5QmZ1V8GfGFNDXui8tMYfG_Lc8qqhOw0O0bsU-tdxW3k8BfJMRdsmCJcLXancmZBTBXGf5438BTFYTikzJyKIwn-2wY4N-pRAcMg53rZerjo8c5iMOE2ySw', badge: 'VALUE', desc: 'Everyday elegance with a crisp silver-white dial, date window, and genuine black leather strap.' },
+        'meridian-chrono': { id: 'meridian-chrono', brand: 'WATCHVERSE', name: 'Meridian Chrono 42mm', subtitle: '42mm • Quartz • Leather', price: 4799, mrp: 6499, discount: '26% OFF', rating: 4.5, reviews: 280, img: 'https://lh3.googleusercontent.com/aida/ALJJyrB7sYy-2DO4SY0GGB910GDU0YazpBLCc1cnZZ0wBNg_R93Wl3gGkAgfVZjT8EZmpV4_o8Et9UHurVjg_wKcn9-2Zz0yXr5UfRP1K8tiZGEehgZ0-ATOxBfCCEwwgib5rzz3e5VFUNYMJM89E6SUaU274y33T08YZqM-qATc4zeeyKHCB3TZXTpCM6Irvm4UPmaJuXr_0Vo-SVzwnoBNFlZMieAk-E9jMGFK9TimV5JY5A_59dY9vEa-R99_POjwnXQ', badge: 'UNDER ₹5K', desc: 'Precision Japanese quartz chronograph with tachymeter scale and stitched brown leather strap.' },
+        'wv-meridian-chrono': { id: 'wv-meridian-chrono', brand: 'WATCHVERSE', name: 'Meridian Chrono 42mm', subtitle: '42mm • Quartz • Leather', price: 4799, mrp: 6499, discount: '26% OFF', rating: 4.5, reviews: 280, img: 'https://lh3.googleusercontent.com/aida/ALJJyrB7sYy-2DO4SY0GGB910GDU0YazpBLCc1cnZZ0wBNg_R93Wl3gGkAgfVZjT8EZmpV4_o8Et9UHurVjg_wKcn9-2Zz0yXr5UfRP1K8tiZGEehgZ0-ATOxBfCCEwwgib5rzz3e5VFUNYMJM89E6SUaU274y33T08YZqM-qATc4zeeyKHCB3TZXTpCM6Irvm4UPmaJuXr_0Vo-SVzwnoBNFlZMieAk-E9jMGFK9TimV5JY5A_59dY9vEa-R99_POjwnXQ', badge: 'UNDER ₹5K', desc: 'Precision Japanese quartz chronograph with tachymeter scale and stitched brown leather strap.' },
+        'minimal-steel': { id: 'minimal-steel', brand: 'WATCHVERSE', name: 'Minimal Steel 38mm', subtitle: '38mm • Brushed Steel • Quartz', price: 3999, mrp: 5499, discount: '27% OFF', rating: 4.6, reviews: 195, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBkTuH8_VUJEieNpvTmrvgcDUUcjlct6DTDjomndEzEBS1JoNUFJvSOLll2vuSmBZj2DnCCpTndby9i2iheu9-_qVuUczCq8_mvij02L_km-7IUBFuNfadLd_SIwWR3-gXmBCcPIqRPe8k8ShbVZRoWBRlpQ1Zx6XGkJFyfntm9hdxIWiZiHx6CaShJMcNu3kTp20uATWMDvUQgWvDCmaEUfwIol0x6qiM85Gc72V92sH-KhkAF5q6FQsE', badge: 'MINIMAL', desc: 'Ultra-slim integrated steel bracelet timepiece with clean baton markers.' },
+        'omega-seamaster': { id: 'omega-seamaster', brand: 'OMEGA', name: 'Seamaster Diver 300M', subtitle: '42mm • Co-Axial • Ceramic', price: 315200, mrp: 350000, discount: '10% OFF', rating: 4.9, reviews: 86, img: 'https://lh3.googleusercontent.com/aida/ALJJyrAYKFmCJuTHEOCw7hwXfreHKTC3ZePvfvWIi1-njAeetbS7IqvwA-5Ub6dy4_kQ0uVCCu0APVmaglaW79QUM-OwGn5eo63FOOfJB1SPFm0dYXJKt0UbJlXZRnl7Br7gsXeUbeW9jJgbnzEu2eJsz-4TlFXN4tw8x02pWazQau0LSGpjmOAPoBeKAFEeGF040Y5mPFbqnvuSkBwcYIxnVzgCsu_Wt3ZODSWcr5_UNt42Q87xGwk-WeKeg_ORWd1Gyzw', badge: 'SWISS LUXURY', desc: 'Master Chronometer certified Co-Axial caliber 8800 with laser-engraved wave ceramic dial.' },
+        'tag-carrera': { id: 'tag-carrera', brand: 'TAG HEUER', name: 'Carrera Chronograph', subtitle: '42mm • Calibre Heuer 02', price: 289000, mrp: 320000, discount: '10% OFF', rating: 4.9, reviews: 74, img: 'https://lh3.googleusercontent.com/aida/ALJJyrB9gQZFrnFZhN4xsoyKXrs3DKn03BXUWY_3l_sATbS0z54KQvVSkIik1PWMcYLJKpWr80VwRuSL0Zn763mqnJwtJKmIIWI9h69E2zXJeOSxHbaD3FYF5nlSbFQ-pdBTfnUSSzY7fduXiws1wByRd318Tc_P0PidHtcO1TvF0RmZEt1wgW-_COhCk83fVQEvRQ0Yruhwgsj6p0FUn6co3rGUc4LNMBd8P3AGI2QAbN5Xgzi9oyS6Frss2CxQwg', badge: 'MOTORSPORT', desc: 'Iconic racing chronograph powered by the in-house Heuer 02 automatic movement with 80-hour power reserve.' },
+        'longines-master': { id: 'longines-master', brand: 'LONGINES', name: 'Master Collection', subtitle: '40mm • Moonphase • Automatic', price: 147600, mrp: 164000, discount: '10% OFF', rating: 4.8, reviews: 63, img: 'https://lh3.googleusercontent.com/aida/ALJJyrD5pMuu3NIjhtfY6I3x2r4cHUEzgMHLdZ1lMpGgpR6F2kd_6rTxRofjgZKnMXr4sHkvr95wT_yVX5Iqo_NEXj4LYo1TZaBEakcfbL3vpeJQ8Dc30Y2ODzA5EFmzWqSD4Hj75qWo9pql-8mUouEqTETAdkd1zOzNHkR6-GQViiEtRr_yVinEj0hWAYcz0WtV_92COhHQS4EO3oVXqSqzzNCbv_4_KR2Pj7I2aZ-uczy6rd3GrumROP8EUQjQWko63g', badge: 'DRESS', desc: 'Classic barleycorn guilloché dial with moonphase complication and blued steel hands.' },
+        'montblanc-gmt': { id: 'montblanc-gmt', brand: 'MONTBLANC', name: '1858 Geosphere GMT', subtitle: '42mm • Dual Time • Automatic', price: 245000, mrp: 272000, discount: '10% OFF', rating: 4.8, reviews: 51, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBWWek-tGPhvFKLC0z-333KQElW_b9imHqwTkM__8XNhcplQ6zBrsRVP72eS6cutAjkSEjvd1LeAfnb0vVayh20kv3obFScdFHq_PVgGXD4fWBbfeAOy9vz-5UGMcivDzQj3zl28p0RqitxvN2AeGG58UPOW3lVnDeRHvBQOpEapnEaX2smwJO7_nOR-v8nSl3pM7ChuBImeL-CLTEoR00IKqn7pcUBXhCREY6piC4Kg9ObjD_Nay3AO0-lrolI', badge: 'GMT', desc: 'Rotating northern and southern hemisphere globes with dual-time 24-hour scale.' },
+        'cartier-santos': { id: 'cartier-santos', brand: 'CARTIER', name: 'Santos de Cartier', subtitle: '39.8mm • Automatic • Steel', price: 540000, mrp: 580000, discount: '7% OFF', rating: 5.0, reviews: 45, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCTiHGY8a_nrkGFcrLNX1utch6flKKiO7l7vRh6lYzWHckhAckZHYnogIJ1MbJCSt3qDUhaTRtbWPY0C6Rk1J4c2G2Cq9nFbNSJk39XMGLDm9vp3-HUBdPx1EXonCEUhiwIQCTPziG0t5WT_yFZgb1FKGnWeQrnbp7pI6lSPgjIOXwHqdA5SDeYb2cnTRHuA40oIigXqGVcfECbYQmKP8NlLCuxxLw0Zl36mXpHDUq8eakiBbTI0ovjhxaKcGAt', badge: 'ICONIC', desc: 'Signature square bezel with exposed screws and QuickSwitch interchangeable steel bracelet.' },
+        'tissot-prx': { id: 'tissot-prx', brand: 'TISSOT', name: 'PRX Powermatic 80', subtitle: '40mm • Waffle Dial • Automatic', price: 62500, mrp: 69500, discount: '10% OFF', rating: 4.8, reviews: 210, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBkTuH8_VUJEieNpvTmrvgcDUUcjlct6DTDjomndEzEBS1JoNUFJvSOLll2vuSmBZj2DnCCpTndby9i2iheu9-_qVuUczCq8_mvij02L_km-7IUBFuNfadLd_SIwWR3-gXmBCcPIqRPe8k8ShbVZRoWBRlpQ1Zx6XGkJFyfntm9hdxIWiZiHx6CaShJMcNu3kTp20uATWMDvUQgWvDCmaEUfwIol0x6qiM85Gc72V92sH-KhkAF5q6FQsE', badge: 'SWISS MADE', desc: '1978-inspired integrated bracelet sports watch with 80-hour Powermatic automatic movement.' },
+        'omega-constellation': { id: 'omega-constellation', brand: 'OMEGA', name: 'Constellation Co-Axial', subtitle: '39mm • Roman Bezel • Automatic', price: 410000, mrp: 455000, discount: '10% OFF', rating: 4.9, reviews: 39, img: 'https://lh3.googleusercontent.com/aida/ALJJyrAYKFmCJuTHEOCw7hwXfreHKTC3ZePvfvWIi1-njAeetbS7IqvwA-5Ub6dy4_kQ0uVCCu0APVmaglaW79QUM-OwGn5eo63FOOfJB1SPFm0dYXJKt0UbJlXZRnl7Br7gsXeUbeW9jJgbnzEu2eJsz-4TlFXN4tw8x02pWazQau0LSGpjmOAPoBeKAFEeGF040Y5mPFbqnvuSkBwcYIxnVzgCsu_Wt3ZODSWcr5_UNt42Q87xGwk-WeKeg_ORWd1Gyzw', badge: 'PRESTIGE', desc: 'Signature half-moon facets and claws with Master Chronometer Co-Axial precision.' },
+        'titan-edge-ceramic': { id: 'titan-edge-ceramic', brand: 'TITAN', name: 'Edge Ceramic Ultra-Slim', subtitle: '40mm • Ceramic • 4.4mm Slim', price: 29995, mrp: 34995, discount: '14% OFF', rating: 4.8, reviews: 184, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCCr1gt66-lffG7gv-8mh-s-GSgo46A4txtopf4hCn6EatfSOsGWb4ltRCvVGEe979ks18m0v7Y5dpVzFBVP7hwy8NytzBstEqzeuk2cpCoushl0sOoc9H4lAjZrfKO57D2qFMYOtUAuwaC7o8QcNQfSoyVrokw2hnlgAX7-Qbc8KOfJF0BZS93hzUiGUZIgIkVYVxm7U0IzzuNkvrvOdzvngcT703IMFIJmL2HCfgBdAxzEvzpK6A49l-EMNaM7g', badge: 'ULTRA SLIM', desc: 'Crafted from scratch-resistant zirconia ceramic with an ultra-slim 4.4mm profile.' }
+      };
+
+      var loadShared = function (key, fallback) {
+        try {
+          var raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) { return fallback; }
+      };
+      var saveShared = function (key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+      };
+
+      var state = {
+        activeIdx: 0,
+        qty: 1,
+        currentId: 'sovereign',
+        cart: loadShared('watchverse_shared_cart', [{ id: 'sovereign', qty: 1 }]),
+        wishlist: loadShared('watchverse_shared_wishlist', ['heritage', 'rosegold'])
+      };
+
+      function hydrateProduct(item) {
+        if (!item) return;
+        state.currentId = item.id || 'sovereign';
+        if (!catalog[state.currentId]) catalog[state.currentId] = item;
+
+        var brand = item.brand || 'WATCHVERSE';
+        var subtitle = item.subtitle || item.specs || '41mm • Automatic';
+        var mrp = item.mrp || Math.round((item.price || 34999) * 1.25);
+        var discount = item.discount || '20% OFF';
+        var rating = item.rating || 4.8;
+        var reviews = item.reviews || 140;
+        var desc = item.desc || (item.name + ' crafted with precision horology, sapphire crystal, and insured express delivery.');
+        var badge = item.badge || 'SIGNATURE';
+
+        document.title = 'WatchVerse — ' + item.name;
+        document.getElementById('product-title').textContent = item.name;
+        document.getElementById('breadcrumb-title').textContent = item.name;
+        document.getElementById('product-brand').textContent = brand;
+        document.getElementById('product-collection').textContent = brand + ' COLLECTION';
+        document.getElementById('product-subtitle').textContent = subtitle;
+        document.getElementById('product-quick-specs').textContent = item.specs || subtitle;
+        document.getElementById('product-badge').textContent = badge;
+        document.getElementById('product-price').textContent = '₹' + Number(item.price).toLocaleString('en-IN');
+        document.getElementById('product-mrp').textContent = '₹' + Number(mrp).toLocaleString('en-IN');
+        document.getElementById('product-discount').textContent = discount;
+        document.getElementById('product-rating').textContent = String(rating);
+        document.getElementById('jump-reviews-btn').textContent = reviews + ' Reviews';
+        document.getElementById('product-desc').textContent = desc;
+        document.getElementById('box-watch-name').textContent = item.name;
+
+        var parts = subtitle.split('•').map(function (s) { return s.trim(); });
+        if (parts[0]) document.getElementById('spec-case').textContent = parts[0];
+        if (parts[1]) document.getElementById('spec-movement').textContent = parts[1];
+        if (parts[2]) document.getElementById('spec-dial').textContent = parts[2];
+        if (parts[3]) document.getElementById('spec-strap').textContent = parts[3];
+
+        document.getElementById('main-product-img').src = item.img;
+        document.getElementById('main-product-img').alt = item.name;
+        if (item.id === 'sovereign') {
+          galleryImages = [
+            { src: 'https://lh3.googleusercontent.com/aida/ALJJyrDkHdpFkItLsi3UJj--EOKnD8wEpPi7RR05_VDKyrRfNY_rH9Gjt3jEbIu9iFTixqWZ5Empq8R96PZQAkcsK1Z-3_z5BXn6FTGBeRft39CvYWXLOg-Ys5oqAIM_gtCofleWG8Ka9qm06ZG0nraFkSlHjFKywHu9n5ZxVMnKcaThGWUTDe3EMu4KgajtLwx-VZUHlrwasSVMuntGJZ6tq9-EFYO3bzY3eK-pY9Nye0Bsf7UPV8GYJj7F3B-5_a0', alt: 'Midnight Sovereign Automatic Chronograph — Hero View' },
+            { src: 'https://lh3.googleusercontent.com/aida/ALJJyrDcAOAI6K9cHlXQ_ZQjvBN8oAy5fSuTjQEAzp4ZPSQ-fRgeXjE5dcLS-uSe-rUwIsGD6hk92zpMZLFBXcyQmPJXoN3SYYwftJqpte9T64ugKRMeUnr2fvXNVVL07ML85R5SaS30uDTlHOvewh44lJ_WdO31k2QBbHxh584qy7xYd696E6X7usHYw9yezkzBiqPaAzVTlIc1h0vyyFRRyNliMbXdre5U1ToSFkyU-mZSnV1FV9PTTClV31VNg9KzxDqOLwY', alt: 'Midnight Sovereign — Dial Macro' },
+            { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCtCG3Eqwq86A1GU7MrwMDadWld5pUgU807U1gkq5hUD7d_gbfXp_wmxsqcydP_9AWbLNHcBosISEgfMH6Ie0WZBsX02F7xi1valAKNRCdoAgsPvir7EsfSqAhLAH-4XxTjKQqc_j2YibO1HYWKdIn24xRWcblKo8K9EsfYS5bv9GCKokW9S5IXaaowHcTYUwfExk5wuE1B5zywvvEGkzgdvxXa7cv_dHzRbKcN2K6XT44XLqPQUwBQXJqq4Q', alt: 'Midnight Sovereign — Side Profile' },
+            { src: 'https://lh3.googleusercontent.com/aida/ALJJyrDKfu1Fw4ForL4OPQz-DWqxin2izvgNQFdY9EDm2bxK-O59-orCYzyvkilBJ2ksaEYj8OVp00K5CVXonzOrhFHqQdoiPkvbyoZrq7M1WPSipO5gv48FYLIPXLz9eU_q_bg5bjz1U5IW9IIYJmy_n4OF4OttFBjyITFxroosrK6l3LFO7Ks1YQPhao4kthIwrz20cvfI--w5Kx1rmAqtn-SCAmnjiTxqsR3pj4WBG8Nn7817JDLstNnF0VnRNbk', alt: 'Midnight Sovereign — Butterfly Clasp Detail' }
+          ];
+        } else {
+          galleryImages = [
+            { src: item.img, alt: item.name + ' — Hero View' },
+            { src: item.img, alt: item.name + ' — Dial Detail' },
+            { src: item.img, alt: item.name + ' — Side Profile' },
+            { src: item.img, alt: item.name + ' — Clasp Detail' }
+          ];
+        }
+        document.querySelectorAll('.thumb-btn img').forEach(function (imgEl, idx) {
+          if (galleryImages[idx]) {
+            imgEl.src = galleryImages[idx].src;
+            imgEl.alt = galleryImages[idx].alt;
+          }
+        });
+      }
+
+      // Hydrate product from ?id= query param or localStorage watchverse_selected_product
+      (function hydrateFromUrl() {
+        var idParam = new URLSearchParams(window.location.search).get('id');
+        var stored = loadShared('watchverse_selected_product', null);
+        var chosen = null;
+        if (idParam) {
+          if (stored && stored.id === idParam) chosen = Object.assign({}, catalog[idParam] || {}, stored);
+          else if (catalog[idParam]) chosen = catalog[idParam];
+        } else if (stored && stored.id) {
+          chosen = Object.assign({}, catalog[stored.id] || {}, stored);
+        }
+        if (chosen) hydrateProduct(chosen);
+      })();
+
+      function formatINR(num) {
+        return '₹' + num.toLocaleString('en-IN');
+      }
+
+      var toastTimer;
+      function showToast(msg) {
+        var toast = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = msg;
+        toast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.hidden = true; }, 2600);
+      }
+
+      function setGallery(idx) {
+        state.activeIdx = idx;
+        var mainImg = document.getElementById('main-product-img');
+        mainImg.src = galleryImages[idx].src;
+        mainImg.alt = galleryImages[idx].alt;
+
+        document.querySelectorAll('.thumb-btn').forEach(function (btn, i) {
+          btn.classList.toggle('border-2', i === idx);
+          btn.classList.toggle('border-accent-gold', i === idx);
+          btn.classList.toggle('border', i !== idx);
+          btn.classList.toggle('border-outline-variant', i !== idx);
+        });
+        document.querySelectorAll('.gallery-dot').forEach(function (dot, i) {
+          dot.classList.toggle('bg-accent-gold', i === idx);
+          dot.classList.toggle('w-2.5', i === idx);
+          dot.classList.toggle('h-2.5', i === idx);
+          dot.classList.toggle('bg-on-dark-banner/50', i !== idx);
+          dot.classList.toggle('w-2', i !== idx);
+          dot.classList.toggle('h-2', i !== idx);
+        });
+      }
+
+      document.querySelectorAll('.thumb-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setGallery(Number(btn.getAttribute('data-thumb-idx')));
+        });
+      });
+      document.querySelectorAll('.gallery-dot').forEach(function (dot) {
+        dot.addEventListener('click', function () {
+          setGallery(Number(dot.getAttribute('data-dot-idx')));
+        });
+      });
+
+      function renderCounts() {
+        var totalCart = state.cart.reduce(function (sum, item) { return sum + item.qty; }, 0);
+        document.getElementById('cart-count').textContent = String(totalCart);
+        document.getElementById('wishlist-count').textContent = String(state.wishlist.length);
+        saveShared('watchverse_shared_cart', state.cart);
+        saveShared('watchverse_shared_wishlist', state.wishlist);
+
+        var isWished = state.wishlist.indexOf(state.currentId) !== -1;
+        var heroIcon = document.getElementById('hero-wishlist-icon');
+        var buyIcon = document.getElementById('buybox-wishlist-icon');
+        var buyText = document.getElementById('buybox-wishlist-text');
+        heroIcon.style.fontVariationSettings = isWished ? "'FILL' 1" : "'FILL' 0";
+        heroIcon.classList.toggle('text-accent-gold-light', isWished);
+        buyIcon.textContent = isWished ? 'favorite' : 'favorite_border';
+        buyIcon.classList.toggle('text-error', isWished);
+        buyText.textContent = isWished ? 'Wishlisted' : 'Add to Wishlist';
+      }
+
+      function renderCart() {
+        var container = document.getElementById('cart-items');
+        if (!state.cart.length) {
+          container.innerHTML = '<p class="font-body text-body-md text-on-surface-variant text-center py-8">Your shopping bag is currently empty.</p>';
+          document.getElementById('cart-subtotal').textContent = '₹0';
+          return;
+        }
+        var subtotal = 0;
+        container.innerHTML = state.cart.map(function (entry) {
+          var item = catalog[entry.id];
+          subtotal += item.price * entry.qty;
+          return '<div class="flex items-center gap-3 p-3 rounded-md bg-surface-card border border-outline-variant">' +
+            '<img src="' + item.img + '" alt="' + item.name + '" class="w-16 h-16 rounded-sm object-cover shrink-0">' +
+            '<div class="flex-1 min-w-0">' +
+              '<p class="font-label text-label-lg text-primary truncate">' + item.name + '</p>' +
+              '<p class="font-body text-body-md text-secondary tabular-nums">' + formatINR(item.price) + '</p>' +
+              '<div class="flex items-center gap-2 mt-1.5">' +
+                '<button type="button" data-cart-dec="' + item.id + '" class="w-6 h-6 rounded-sm border border-outline flex items-center justify-center">-</button>' +
+                '<span class="font-label text-label-sm tabular-nums">' + entry.qty + '</span>' +
+                '<button type="button" data-cart-inc="' + item.id + '" class="w-6 h-6 rounded-sm border border-outline flex items-center justify-center">+</button>' +
+              '</div>' +
+            '</div>' +
+            '<button type="button" data-cart-remove="' + item.id + '" class="p-1 text-on-surface-variant hover:text-error" aria-label="Remove item"><span class="material-symbols-outlined text-title-md">delete</span></button>' +
+          '</div>';
+        }).join('');
+        document.getElementById('cart-subtotal').textContent = formatINR(subtotal);
+
+        container.querySelectorAll('[data-cart-dec]').forEach(function (b) {
+          b.addEventListener('click', function () { updateCartQty(b.getAttribute('data-cart-dec'), -1); });
+        });
+        container.querySelectorAll('[data-cart-inc]').forEach(function (b) {
+          b.addEventListener('click', function () { updateCartQty(b.getAttribute('data-cart-inc'), 1); });
+        });
+        container.querySelectorAll('[data-cart-remove]').forEach(function (b) {
+          b.addEventListener('click', function () { removeFromCart(b.getAttribute('data-cart-remove')); });
+        });
+      }
+
+      function addToCart(id, qty) {
+        var found = state.cart.find(function (c) { return c.id === id; });
+        if (found) found.qty += qty;
+        else state.cart.push({ id: id, qty: qty });
+        renderCounts();
+        renderCart();
+        showToast('Added ' + catalog[id].name + ' to Bag');
+      }
+
+      function updateCartQty(id, delta) {
+        var found = state.cart.find(function (c) { return c.id === id; });
+        if (!found) return;
+        found.qty += delta;
+        if (found.qty <= 0) state.cart = state.cart.filter(function (c) { return c.id !== id; });
+        renderCounts();
+        renderCart();
+      }
+
+      function removeFromCart(id) {
+        state.cart = state.cart.filter(function (c) { return c.id !== id; });
+        renderCounts();
+        renderCart();
+        showToast('Removed from Bag');
+      }
+
+      function toggleWishlist(id) {
+        var idx = state.wishlist.indexOf(id);
+        if (idx === -1) {
+          state.wishlist.push(id);
+          showToast('Saved to Wishlist');
+        } else {
+          state.wishlist.splice(idx, 1);
+          showToast('Removed from Wishlist');
+        }
+        renderCounts();
+        renderWishlist();
+        renderRelated();
+      }
+
+      function renderWishlist() {
+        var container = document.getElementById('wishlist-items');
+        if (!state.wishlist.length) {
+          container.innerHTML = '<p class="font-body text-body-md text-on-surface-variant text-center py-8">No watches saved in your wishlist yet.</p>';
+          return;
+        }
+        container.innerHTML = state.wishlist.map(function (id) {
+          var item = catalog[id];
+          return '<div class="flex items-center gap-3 p-3 rounded-md bg-surface-card border border-outline-variant">' +
+            '<img src="' + item.img + '" alt="' + item.name + '" class="w-16 h-16 rounded-sm object-cover shrink-0">' +
+            '<div class="flex-1 min-w-0">' +
+              '<p class="font-label text-label-lg text-primary truncate">' + item.name + '</p>' +
+              '<p class="font-body text-body-md text-secondary tabular-nums">' + formatINR(item.price) + '</p>' +
+            '</div>' +
+            '<button type="button" data-wish-move="' + item.id + '" class="px-2.5 py-1.5 rounded-sm bg-primary text-on-primary font-label text-label-sm">Add</button>' +
+          '</div>';
+        }).join('');
+        container.querySelectorAll('[data-wish-move]').forEach(function (b) {
+          b.addEventListener('click', function () { addToCart(b.getAttribute('data-wish-move'), 1); });
+        });
+      }
+
+      function renderRelated() {
+        var keys = ['heritage', 'rosegold', 'abyss', 'forest', 'sovereign-gold', 'omega-seamaster'].filter(function (id) { return id !== state.currentId; }).slice(0, 4);
+        var grid = document.getElementById('related-grid');
+        grid.innerHTML = keys.map(function (id) {
+          var item = catalog[id];
+          var wished = state.wishlist.indexOf(id) !== -1;
+          return '<article data-rel-card="' + item.id + '" class="bg-surface-card border border-outline-variant rounded-md p-3.5 flex items-center gap-3 hover:border-secondary transition-colors duration-state-change relative group cursor-pointer">' +
+            '<img src="' + item.img + '" alt="' + item.name + '" class="w-20 h-24 rounded-sm object-cover bg-surface-container shrink-0">' +
+            '<div class="flex-1 min-w-0 flex flex-col gap-1 pr-6">' +
+              '<button type="button" data-rel-link="' + item.id + '" class="text-left font-label text-label-lg text-primary truncate group-hover:text-secondary transition-colors">' + item.name + '</button>' +
+              '<p class="font-body text-body-md text-on-surface-variant">' + item.subtitle + '</p>' +
+              '<div class="flex items-center gap-1 font-label text-label-sm text-primary">' +
+                '<span class="material-symbols-outlined text-title-md text-accent-gold" style="font-variation-settings:\'FILL\' 1">star</span>' +
+                '<span>' + item.rating + '</span>' +
+                '<span class="text-on-surface-variant">(' + item.reviews + ')</span>' +
+              '</div>' +
+              '<div class="flex flex-wrap items-baseline gap-1.5 mt-0.5">' +
+                '<span class="font-label text-label-lg text-primary tabular-nums">' + formatINR(item.price) + '</span>' +
+                '<span class="font-body text-body-md text-on-surface-variant line-through tabular-nums">' + formatINR(item.mrp) + '</span>' +
+                '<span class="px-1.5 py-0.5 rounded-sm bg-success-container text-on-success-container font-label text-label-sm">' + item.discount + '</span>' +
+              '</div>' +
+              '<button type="button" data-rel-add="' + item.id + '" class="mt-1 self-start font-label text-label-sm text-secondary hover:underline">+ Add to Bag</button>' +
+            '</div>' +
+            '<button type="button" data-rel-wish="' + item.id + '" class="absolute top-3 right-3 text-on-surface-variant hover:text-error" aria-label="Toggle wishlist">' +
+              '<span class="material-symbols-outlined text-title-md" style="font-variation-settings:\'FILL\' ' + (wished ? 1 : 0) + '">' + (wished ? 'favorite' : 'favorite_border') + '</span>' +
+            '</button>' +
+          '</article>';
+        }).join('');
+
+        grid.querySelectorAll('[data-rel-card]').forEach(function (card) {
+          card.addEventListener('click', function () {
+            var relId = card.getAttribute('data-rel-card');
+            if (catalog[relId]) {
+              saveShared('watchverse_selected_product', catalog[relId]);
+              try { lastSelectedRaw = JSON.stringify(catalog[relId]); } catch (e) {}
+              hydrateProduct(catalog[relId]);
+              renderCounts();
+              renderRelated();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+              showToast('Viewing ' + catalog[relId].name);
+            }
+          });
+        });
+        grid.querySelectorAll('[data-rel-add]').forEach(function (b) {
+          b.addEventListener('click', function (e) {
+            e.stopPropagation();
+            addToCart(b.getAttribute('data-rel-add'), 1);
+          });
+        });
+        grid.querySelectorAll('[data-rel-wish]').forEach(function (b) {
+          b.addEventListener('click', function (e) {
+            e.stopPropagation();
+            toggleWishlist(b.getAttribute('data-rel-wish'));
+          });
+        });
+      }
+
+      // Qty stepper
+      document.getElementById('qty-dec').addEventListener('click', function () {
+        if (state.qty > 1) { state.qty -= 1; document.getElementById('qty-val').textContent = String(state.qty); }
+      });
+      document.getElementById('qty-inc').addEventListener('click', function () {
+        if (state.qty < 10) { state.qty += 1; document.getElementById('qty-val').textContent = String(state.qty); }
+      });
+
+      // Buy Box CTAs
+      document.getElementById('add-to-cart-btn').addEventListener('click', function () {
+        addToCart(state.currentId, state.qty);
+      });
+      document.getElementById('buy-now-btn').addEventListener('click', function () {
+        addToCart(state.currentId, state.qty);
+      });
+
+      document.getElementById('hero-wishlist-btn').addEventListener('click', function () { toggleWishlist(state.currentId); });
+      document.getElementById('buybox-wishlist-btn').addEventListener('click', function () { toggleWishlist(state.currentId); });
+      document.getElementById('share-btn').addEventListener('click', function () { showToast('Product link copied to clipboard'); });
+      document.getElementById('copy-promo-btn').addEventListener('click', function () { showToast('Promo code TIMELESS10 copied'); });
+
+      // Pincode checker
+      document.getElementById('pincode-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var pin = document.getElementById('pincode-input').value.trim();
+        var res = document.getElementById('pincode-result');
+        if (!/^\d{6}$/.test(pin)) {
+          res.className = 'flex items-center gap-1.5 font-body text-body-md text-error';
+          res.innerHTML = '<span class="material-symbols-outlined text-title-md">error</span><span>Please enter a valid 6-digit Indian pincode.</span>';
+          return;
+        }
+        res.className = 'flex items-center gap-1.5 font-body text-body-md text-success';
+        res.innerHTML = '<span class="material-symbols-outlined text-title-md">check</span><span>Delivery by Tomorrow, Dec 26 to ' + pin + ' &bull; Free Express Shipping</span>';
+      });
+
+      // Tabs
+      function activateTab(tabName) {
+        document.querySelectorAll('.pdp-tab').forEach(function (t) {
+          var active = t.getAttribute('data-tab') === tabName;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.classList.toggle('border-accent-gold', active);
+          t.classList.toggle('text-primary', active);
+          t.classList.toggle('border-transparent', !active);
+          t.classList.toggle('text-on-surface-variant', !active);
+        });
+        document.querySelectorAll('.tab-panel').forEach(function (p) {
+          p.hidden = p.id !== 'tab-panel-' + tabName;
+        });
+      }
+      document.querySelectorAll('.pdp-tab').forEach(function (t) {
+        t.addEventListener('click', function () { activateTab(t.getAttribute('data-tab')); });
+      });
+      document.getElementById('jump-reviews-btn').addEventListener('click', function () {
+        activateTab('reviews');
+        document.getElementById('details-section').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // Review submit
+      document.getElementById('review-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var author = document.getElementById('review-author').value.trim();
+        var text = document.getElementById('review-text').value.trim();
+        if (!author || !text) return;
+        var card = document.createElement('article');
+        card.className = 'bg-surface-card border border-outline-variant rounded-md p-gutter-md flex flex-col gap-2';
+        card.innerHTML = '<div class="flex items-center justify-between"><span class="font-label text-label-lg text-primary">' + author + ' &bull; <span class="text-success font-body text-body-md">Verified Buyer</span></span><span class="font-body text-body-md text-on-surface-variant">Just now</span></div><p class="font-body text-body-md text-on-surface">' + text + '</p>';
+        document.getElementById('reviews-list').prepend(card);
+        e.target.reset();
+        showToast('Thank you for your review!');
+      });
+
+      // Utility modal helpers
+      function openUtilityModal(title, html) {
+        document.getElementById('utility-modal-title').textContent = title;
+        document.getElementById('utility-modal-body').innerHTML = html;
+        document.getElementById('utility-modal-backdrop').hidden = false;
+      }
+      document.getElementById('close-utility-modal').addEventListener('click', function () {
+        document.getElementById('utility-modal-backdrop').hidden = true;
+      });
+      document.getElementById('zoom-img-btn').addEventListener('click', function () {
+        var cur = galleryImages[state.activeIdx];
+        openUtilityModal('High-Resolution Zoom', '<img src="' + cur.src + '" alt="' + cur.alt + '" class="w-full rounded-md object-cover">');
+      });
+      document.getElementById('open-360-btn').addEventListener('click', function () {
+        openUtilityModal('360° Interactive Spin', '<div class="flex flex-col items-center gap-4"><img id="spin-img" src="' + galleryImages[0].src + '" alt="360 view" class="w-72 h-72 rounded-md object-cover"><input id="spin-range" type="range" min="0" max="3" value="0" class="w-full accent-secondary"><p class="font-body text-body-md text-on-surface-variant">Drag slider to inspect all angles</p></div>');
+        document.getElementById('spin-range').addEventListener('input', function (e) {
+          document.getElementById('spin-img').src = galleryImages[Number(e.target.value)].src;
+        });
+      });
+      document.getElementById('open-video-btn').addEventListener('click', function () {
+        openUtilityModal('Craftsmanship Film — Sovereign Caliber', '<div class="p-6 rounded-md bg-dark-banner text-on-dark-banner text-center flex flex-col items-center gap-3"><span class="material-symbols-outlined text-display-lg text-accent-gold-light">play_circle</span><p class="font-headline text-headline-md">28,800 vph Swiss Automatic Movement</p><p class="font-body text-body-md text-on-dark-banner/80">Hand-assembled 26-jewel chronograph caliber with 48-hour power reserve and sapphire exhibition caseback.</p></div>');
+      });
+      document.getElementById('emi-modal-btn').addEventListener('click', function () {
+        openUtilityModal('No Cost EMI &amp; Bank Offers', '<div class="flex flex-col gap-3 font-body text-body-md"><div class="p-3 rounded-sm bg-surface-container flex justify-between"><span>12 Months No Cost EMI</span><strong class="tabular-nums">₹3,583 / mo</strong></div><div class="p-3 rounded-sm bg-surface-container flex justify-between"><span>6 Months No Cost EMI</span><strong class="tabular-nums">₹7,167 / mo</strong></div><div class="p-3 rounded-sm bg-surface-container flex justify-between"><span>HDFC / ICICI Cards</span><strong class="text-success">Extra ₹2,500 Instant Off</strong></div></div>');
+      });
+
+      // Drawers
+      document.getElementById('close-cart-btn').addEventListener('click', function () { document.getElementById('cart-drawer-backdrop').hidden = true; });
+      document.getElementById('close-wishlist-btn').addEventListener('click', function () { document.getElementById('wishlist-drawer-backdrop').hidden = true; });
+      document.getElementById('account-btn').addEventListener('click', function () {
+        openUtilityModal('WatchVerse Account', '<p class="font-body text-body-md text-on-surface">Signed in as <strong>Guest Collector</strong>. Tier: <span class="text-secondary font-semibold">Sovereign Gold Member</span></p>');
+      });
+      document.getElementById('cart-checkout-btn').addEventListener('click', function () {
+        document.getElementById('cart-drawer-backdrop').hidden = true;
+        showToast('Proceeding to secure checkout...');
+      });
+
+      // AI Bot
+      var aiDrawer = document.getElementById('ai-drawer');
+      var aiMessages = document.getElementById('ai-messages');
+      function toggleAi(open) { aiDrawer.hidden = !open; }
+      document.getElementById('ai-fab').addEventListener('click', function () { toggleAi(aiDrawer.hidden); });
+      document.getElementById('close-ai-btn').addEventListener('click', function () { toggleAi(false); });
+      document.getElementById('footer-ai-btn').addEventListener('click', function () { toggleAi(true); });
+
+      function appendAiBubble(text, isUser) {
+        var div = document.createElement('div');
+        div.className = isUser
+          ? 'self-end max-w-[85%] rounded-md px-3 py-2 bg-primary text-on-primary font-body text-body-md'
+          : 'self-start max-w-[90%] rounded-md px-3 py-2 bg-surface-card border border-outline-variant font-body text-body-md text-on-surface';
+        div.innerHTML = text;
+        aiMessages.appendChild(div);
+        aiMessages.scrollTop = aiMessages.scrollHeight;
+      }
+
+      function handleAiPrompt(prompt) {
+        appendAiBubble(prompt, true);
+        var lower = prompt.toLowerCase();
+        if (lower.indexOf('remove') !== -1) {
+          removeFromCart('sovereign');
+          appendAiBubble('Done — I removed <strong>Midnight Sovereign</strong> from your shopping bag.');
+        } else if (lower.indexOf('add') !== -1) {
+          addToCart('sovereign', 1);
+          appendAiBubble('Added <strong>Midnight Sovereign Chronograph</strong> (₹42,999) to your bag.');
+        } else if (lower.indexOf('green') !== -1 || lower.indexOf('karishma') !== -1) {
+          appendAiBubble('Check out the <strong>Forest Classic Automatic</strong> (₹34,999) in our You May Also Like row — emerald sunray dial with steel strap.');
+        } else {
+          appendAiBubble('The Midnight Sovereign features a 41mm 316L steel case, Swiss automatic movement (48h reserve), sapphire crystal, and ships free in 24h.');
+        }
+      }
+
+      document.querySelectorAll('[data-ai-add]').forEach(function (b) {
+        b.addEventListener('click', function () { addToCart(b.getAttribute('data-ai-add'), 1); });
+      });
+      document.querySelectorAll('[data-ai-chip]').forEach(function (b) {
+        b.addEventListener('click', function () { handleAiPrompt(b.getAttribute('data-ai-chip')); });
+      });
+      document.getElementById('ai-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var input = document.getElementById('ai-input');
+        var val = input.value.trim();
+        if (!val) return;
+        input.value = '';
+        handleAiPrompt(val);
+      });
+
+      document.getElementById('search-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var q = document.getElementById('search-input').value.trim();
+        if (q) showToast('Searching WatchVerse for "' + q + '"...');
+      });
+
+      renderCounts();
+      renderCart();
+      renderWishlist();
+      renderRelated();
+
+      var lastSelectedRaw = null;
+      try { lastSelectedRaw = localStorage.getItem('watchverse_selected_product'); } catch (e) {}
+
+      function syncProductFromStorage() {
+        try {
+          var rawSel = localStorage.getItem('watchverse_selected_product');
+          if (rawSel && rawSel !== lastSelectedRaw) {
+            lastSelectedRaw = rawSel;
+            var stored = JSON.parse(rawSel);
+            if (stored && stored.id) {
+              var chosen = Object.assign({}, catalog[stored.id] || {}, stored);
+              hydrateProduct(chosen);
+              renderCounts();
+              renderRelated();
+              window.scrollTo({ top: 0, behavior: 'auto' });
+            }
+          }
+          var rawCart = localStorage.getItem('watchverse_shared_cart');
+          if (rawCart) {
+            var parsedCart = JSON.parse(rawCart);
+            if (Array.isArray(parsedCart) && JSON.stringify(parsedCart) !== JSON.stringify(state.cart)) {
+              state.cart = parsedCart;
+              renderCounts();
+              renderCart();
+            }
+          }
+          var rawWish = localStorage.getItem('watchverse_shared_wishlist');
+          if (rawWish) {
+            var parsedWish = JSON.parse(rawWish);
+            if (Array.isArray(parsedWish) && JSON.stringify(parsedWish) !== JSON.stringify(state.wishlist)) {
+              state.wishlist = parsedWish;
+              renderCounts();
+              renderWishlist();
+              renderRelated();
+            }
+          }
+        } catch (e) {}
+      }
+
+      window.addEventListener('storage', syncProductFromStorage);
+      window.addEventListener('focus', syncProductFromStorage);
+      window.addEventListener('pageshow', syncProductFromStorage);
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) syncProductFromStorage();
+      });
+      setInterval(syncProductFromStorage, 250);
+    })();
+  </script>
+
+
+</body></html>
