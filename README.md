@@ -10,6 +10,11 @@ WatchVerse is a full-stack watch e-commerce demo: the Stitch/Tailwind prototype 
 
 ---
 
+
+https://github.com/user-attachments/assets/0a22f50c-f8a0-4ec0-a35a-704e88f34a5b
+
+
+---
 ## What's inside
 
 | Area | Details |
