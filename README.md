@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/banner.png" alt="WatchVerse — AI shopping concierge for luxury watches" width="100%">
+</p>
+
 # WatchVerse
 
 WatchVerse is a full-stack watch e-commerce demo: the Stitch/Tailwind prototype UI turned into a working **FastAPI + SQLModel** application with a real AI shopping concierge (**Ollama `qwen2.5-coder:1.5b`**) that understands English, Banglish and Bengali script — and can search the catalogue, answer product questions, manage your bag and wishlist, apply coupons and even take your order inside the chat.
@@ -10,15 +14,6 @@ WatchVerse is a full-stack watch e-commerce demo: the Stitch/Tailwind prototype 
 
 ---
 
-
-
----
-https://github.com/user-attachments/assets/4f52d2d0-8156-40b7-85e1-a2bb411301b5
-
-
-
-
----
 ## What's inside
 
 | Area | Details |
@@ -31,6 +26,30 @@ https://github.com/user-attachments/assets/4f52d2d0-8156-40b7-85e1-a2bb411301b5
 | Persistence | SQLite (`backend/watchverse.db`) locally; Postgres via Docker. Per-browser guest session (`X-Session-Id` header / `wv_session` cookie) isolates cart, wishlist, orders and chat history |
 
 **Tech stack:** Python 3.12 (Docker image; 3.11+ works locally), FastAPI, SQLModel/SQLAlchemy, Jinja2 templates, vanilla JS (no build step), Tailwind CSS (vendored Play CDN build), PostgreSQL 16 (Docker), Ollama (optional LLM). Dependencies are listed in `backend/requirements.txt`.
+
+---
+
+## Screenshots
+
+All screenshots below are real captures of the running app (local build, seeded catalogue, desktop 1440×1000 @2x). The banner at the top is a designed graphic built from the app's own fonts, colours and product imagery.
+
+**Home** — editorial hero, category tiles and the WatchVerse AI assistant floating in the corner.
+
+![WatchVerse home page](docs/screenshot-home.png)
+
+**AI concierge** — natural-language gift search with in-chat product cards (`+ Add`, `View`, wishlist). Because the drawer remembers the list it just showed, follow-ups like `add the second one` or `দাম কত?` work on the same watches.
+
+<p align="center">
+  <img src="docs/screenshot-ai-concierge.png" alt="WatchVerse AI concierge recommending three watches under ₹10,000" width="440">
+</p>
+
+**Collection** — search, facets, price ranges, sort, grid/list toggle and quick view across the 20-watch catalogue.
+
+![WatchVerse collection page](docs/screenshot-collection.png)
+
+**Product detail** — gallery, pricing, delivery check, specifications, reviews and related watches.
+
+![WatchVerse product detail page](docs/screenshot-product.png)
 
 ---
 
@@ -65,6 +84,12 @@ WatchVerse/
 │   ├── build_templates.py      # prototype markup → Jinja2 templates
 │   └── prototype_markup/       # script-stripped copies of the prototypes
 ├── ui page/                    # canonical Stitch/Tailwind prototypes — never modified
+├── docs/                       # README banner + real app screenshots
+│   ├── banner.png              # 2560×1120 banner built from app fonts, colours and product imagery
+│   ├── screenshot-home.png     # home page
+│   ├── screenshot-ai-concierge.png  # AI drawer after a gift search
+│   ├── screenshot-collection.png    # /watches collection page
+│   └── screenshot-product.png       # /watches/midnight-sovereign product detail
 ├── compose.yml                 # backend + Postgres 16 stack
 ├── .env.example                # all supported environment variables
 ├── LICENSE                     # MIT license
